@@ -1,0 +1,16 @@
+# Créditos das fotos
+
+Fotos da Wikimedia Commons, reduzidas para 1280 px. Licenças Creative Commons indicadas.
+
+- `01-bom-jesus.jpg` (Basílica do Bom Jesus): [Basilica_of_Bom_Jesus,_Goa,_India.jpg](https://commons.wikimedia.org/wiki/File:Basilica_of_Bom_Jesus%2C_Goa%2C_India.jpg), Nikhilb239, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `02-se-catedral.jpg` (Sé Catedral de Santa Catarina): [Se_Cathedral_from_Rua_Direita.jpg](https://commons.wikimedia.org/wiki/File:Se_Cathedral_from_Rua_Direita.jpg), iMahesh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `03-sao-francisco.jpg` (Igreja e Convento de São Francisco de Assis): [Goa_vecchia,_san_francesco,_esterno_01.jpg](https://commons.wikimedia.org/wiki/File:Goa_vecchia%2C_san_francesco%2C_esterno_01.jpg), Sailko, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- `04-santa-catarina.jpg` (Capela de Santa Catarina): [Chapel_of_St._Catherine_N-GA-5.JPG](https://commons.wikimedia.org/wiki/File:Chapel_of_St._Catherine_N-GA-5.JPG), Alende devasia, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `05-sao-caetano.jpg` (Igreja de São Caetano): [Goa_vecchia,_san_gaetano,_esterno_03.jpg](https://commons.wikimedia.org/wiki/File:Goa_vecchia%2C_san_gaetano%2C_esterno_03.jpg), Sailko, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- `06-arco-vice-reis.jpg` (Arco dos Vice-Reis): [Goa_vecchia,_arco_del_viceré_francisco_da_gama,_1597-1600_ca._01.jpg](https://commons.wikimedia.org/wiki/File:Goa_vecchia%2C_arco_del_vicer%C3%A9_francisco_da_gama%2C_1597-1600_ca._01.jpg), Sailko, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- `07-santo-agostinho.jpg` (Ruínas de Santo Agostinho): [Church_of_St_Augustine_Ruins.jpg](https://commons.wikimedia.org/wiki/File:Church_of_St_Augustine_Ruins.jpg), Amit Roy, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `08-rosario.jpg` (Igreja de Nossa Senhora do Rosário): [Goa_vecchia,_nostra_signora_del_rosario,_esterno_01.jpg](https://commons.wikimedia.org/wiki/File:Goa_vecchia%2C_nostra_signora_del_rosario%2C_esterno_01.jpg), Sailko, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- `09-imaculada-conceicao.jpg` (Igreja da Imaculada Conceição): [Panaji_-_Church_of_Our_Lady_of_the_Immaculate_Conception_-_1.jpg](https://commons.wikimedia.org/wiki/File:Panaji_-_Church_of_Our_Lady_of_the_Immaculate_Conception_-_1.jpg), Ingo Mehling, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `10-sao-tome.jpg` (São Tomé e Largo dos Correios): [A_Packaging_office_builiding_of_Panaji_post_office.jpg](https://commons.wikimedia.org/wiki/File:A_Packaging_office_builiding_of_Panaji_post_office.jpg), iMahesh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `11-rua-31-janeiro.jpg` (Fontainhas, Rua 31 de Janeiro): [176,_31st_January_Road_-_20th_century_(4275519547).jpg](https://commons.wikimedia.org/wiki/File:176%2C_31st_January_Road_-_20th_century_(4275519547).jpg), urbzoo, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- `12-sao-sebastiao.jpg` (Capela de São Sebastião): [St._Sebastian's_Chapel,_Panaji.jpg](https://commons.wikimedia.org/wiki/File:St._Sebastian's_Chapel%2C_Panaji.jpg), iMahesh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

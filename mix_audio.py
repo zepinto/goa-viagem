@@ -83,6 +83,9 @@ def main():
     data = json.loads((HERE / "waypoints.json").read_text(encoding="utf-8"))
     items = ([(data["intro"], "tema")] if data.get("intro") else []) + \
             [(p, p.get("music") or AREA_TRACK.get(p.get("area"), "velha-goa")) for p in data["points"]]
+    food_audio = (data.get("food") or {}).get("audio")
+    if food_audio:
+        items.append((food_audio, food_audio.get("music") or "fontainhas"))
     if a.only:
         items = [(p, t) for p, t in items if p["id"] == a.only]
     out = HERE / "audio"
@@ -107,7 +110,7 @@ def main():
         need = duration(voice) + LEAD + TAIL
         skip = SKIP.get(track, 0.0)
         room = max(0.0, length - 8.0 - skip - need)   # as faixas acabam com ~5 s de silencio
-        n = int(p["id"][:2]) if p["id"][:2].isdigit() else 0
+        n = int(p["id"][:2]) if p["id"][:2].isdigit() else 0   # 13-onde-comer -> 13
         offset = skip + ((n * 23.0) % room if room > 1 else 0.0)
         total = mix(voice, music, target, a.lead_db, a.bed_db, lufs, offset)
         print(f"  {target.name}  {track} desde {offset:.0f} s  {total:.0f} s", flush=True)

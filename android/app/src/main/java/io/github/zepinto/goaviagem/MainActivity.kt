@@ -1,6 +1,9 @@
 package io.github.zepinto.goaviagem
 
 import android.Manifest
+import android.content.Intent
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,6 +12,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,6 +21,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +43,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -127,13 +141,19 @@ fun Gate(tour: Tour) {
 @Composable
 fun Main(tour: Tour, ui: UiState) {
     val ctx = LocalContext.current
+    var detail by remember { mutableStateOf<Any?>(null) }
     val map = remember {
-        TourMap(ctx, tour) { p ->
-            TourService.send(ctx, TourService.ACTION_SIM_FIX) {
-                putExtra(TourService.EXTRA_LAT, p.latitude)
-                putExtra(TourService.EXTRA_LON, p.longitude)
-            }
-        }
+        TourMap(
+            ctx, tour,
+            onSimTap = { p ->
+                TourService.send(ctx, TourService.ACTION_SIM_FIX) {
+                    putExtra(TourService.EXTRA_LAT, p.latitude)
+                    putExtra(TourService.EXTRA_LON, p.longitude)
+                }
+            },
+            onOpenPoint = { detail = it },
+            onOpenPlace = { detail = it },
+        )
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -177,16 +197,28 @@ fun Main(tour: Tour, ui: UiState) {
                     if (w.area != area) { area = w.area; add(w.area) }
                     add(w)
                 }
+                if (tour.foodAudio != null || tour.places.isNotEmpty()) {
+                    add("Onde comer")
+                    tour.foodAudio?.let { add(it) }
+                    if (tour.dishes.isNotEmpty()) add(DISHES)
+                    var farea: String? = null
+                    for (f in tour.places) {
+                        if (f.area != farea) { farea = f.area; add("Onde comer · ${f.area}") }
+                        add(f)
+                    }
+                }
             }
         }
         LazyColumn(Modifier.weight(0.58f).fillMaxWidth()) {
             items(rows) { r ->
                 when (r) {
+                    DISHES -> InfoRow("🥘", "Pratos a provar", "${tour.dishes.size} pratos e bebidas goesas") { detail = DISHES }
                     is String -> Text(
                         r.uppercase(), color = GoaColors.Muted, fontSize = 12.sp, letterSpacing = 1.sp,
                         modifier = Modifier.padding(start = 14.dp, top = 14.dp, bottom = 4.dp),
                     )
-                    is Waypoint -> PointRow(r, ui, onCenter = { if (!r.isIntro) map.centerOn(r) }, onPlay = { play(r) })
+                    is Waypoint -> PointRow(r, ui, onOpen = { if (!r.isIntro) map.centerOn(r); detail = r }, onPlay = { play(r) })
+                    is FoodPlace -> FoodRow(r, ui) { map.centerOn(r.lat, r.lon); detail = r }
                 }
             }
         }
@@ -203,10 +235,130 @@ fun Main(tour: Tour, ui: UiState) {
             ToolButton("Terminar", Modifier.weight(1f)) { TourService.send(ctx, TourService.ACTION_END) }
         }
     }
+    detail?.let { d -> DetailDialog(d, ui, tour, onPlay = { play(it) }, onClose = { detail = null }) }
+}
+
+const val DISHES = "__dishes__"
+
+@Composable
+fun AssetImage(path: String, sample: Int, modifier: Modifier, fit: Boolean = false) {
+    val ctx = LocalContext.current
+    val bmp = remember(path, sample) {
+        runCatching {
+            ctx.assets.open(path).use {
+                BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+            }?.asImageBitmap()
+        }.getOrNull()
+    }
+    if (bmp != null) {
+        val m = if (fit) modifier.aspectRatio(bmp.width.toFloat() / bmp.height) else modifier
+        Image(bmp, contentDescription = null, modifier = m, contentScale = ContentScale.Crop)
+    }
 }
 
 @Composable
-fun PointRow(w: Waypoint, ui: UiState, onCenter: () -> Unit, onPlay: () -> Unit) {
+fun Badge(text: String, color: Color, modifier: Modifier = Modifier) {
+    Box(modifier.size(28.dp).clip(CircleShape).background(Color.White).padding(2.dp).clip(CircleShape).background(color),
+        contentAlignment = Alignment.Center) {
+        Text(text, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+fun FoodRow(f: FoodPlace, ui: UiState, onOpen: () -> Unit) {
+    val sub = listOf(f.kind, f.price).filter { it.isNotBlank() }.joinToString(" · ") +
+        if (ui.fix != null && !f.lat.isNaN()) " · " + formatDistance(distance(ui.fix.lat, ui.fix.lon, f.lat, f.lon)) else ""
+    InfoRow("🍴", f.name, sub, onOpen)
+}
+
+@Composable
+fun InfoRow(icon: String, title: String, sub: String, onOpen: () -> Unit) {
+    Column(Modifier.clickable(onClick = onOpen)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(28.dp).clip(CircleShape).background(Color.White).border(1.5.dp, GoaColors.Ochre, CircleShape),
+                contentAlignment = Alignment.Center) { Text(icon, fontSize = 14.sp) }
+            Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                Text(title, color = GoaColors.Ink, fontWeight = FontWeight.SemiBold)
+                if (sub.isNotBlank()) Text(sub, color = GoaColors.Muted, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Text("›", color = GoaColors.Muted, fontSize = 22.sp)
+        }
+        HorizontalDivider(color = GoaColors.Line)
+    }
+}
+
+@Composable
+fun DetailDialog(item: Any, ui: UiState, tour: Tour, onPlay: (Waypoint) -> Unit, onClose: () -> Unit) {
+    val ctx = LocalContext.current
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            Modifier.fillMaxWidth(0.94f).fillMaxHeight(0.9f).clip(RoundedCornerShape(16.dp)).background(GoaColors.Sand)
+        ) {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                when (item) {
+                    is Waypoint -> {
+                        item.photo?.let { AssetImage(it, 1, Modifier.fillMaxWidth(), fit = true) }
+                        item.credit?.let {
+                            Text("Foto: $it", color = GoaColors.Muted, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
+                        }
+                        Column(Modifier.padding(16.dp)) {
+                            Text(if (item.isIntro) item.name else "${item.number}. ${item.name}", color = GoaColors.Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            if (item.area.isNotBlank()) Text(item.area + if (item.approx) " · posição aproximada" else "", color = GoaColors.Muted, fontSize = 14.sp)
+                            Spacer(Modifier.height(12.dp))
+                            val playing = ui.currentId == item.id
+                            Box(
+                                Modifier.clip(RoundedCornerShape(999.dp)).background(GoaColors.Ochre).clickable { onPlay(item) }
+                                    .padding(horizontal = 18.dp, vertical = 10.dp),
+                            ) { Text(if (playing) "■  Parar" else "▶  Ouvir", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                            Spacer(Modifier.height(14.dp))
+                            Text(item.text, color = GoaColors.Ink, fontSize = 16.sp, lineHeight = 23.sp)
+                        }
+                    }
+                    is FoodPlace -> Column(Modifier.padding(16.dp)) {
+                        Text(item.name, color = GoaColors.Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Text(listOf(item.kind, item.price, item.area).filter { it.isNotBlank() }.joinToString(" · "), color = GoaColors.Muted, fontSize = 14.sp)
+                        Spacer(Modifier.height(12.dp))
+                        if (item.why.isNotBlank()) Text(item.why, color = GoaColors.Ink, fontSize = 16.sp, lineHeight = 23.sp)
+                        Field("O que pedir", item.order)
+                        Field("Horário", item.hours)
+                        Field("Morada", item.address)
+                        Spacer(Modifier.height(16.dp))
+                        if (!item.lat.isNaN()) Box(
+                            Modifier.clip(RoundedCornerShape(999.dp)).background(GoaColors.Ochre).clickable {
+                                val q = Uri.encode(item.name + ", " + item.address.ifBlank { item.area + ", Goa" })
+                                val uri = Uri.parse("geo:${item.lat},${item.lon}?q=${item.lat},${item.lon}($q)")
+                                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                            }.padding(horizontal = 18.dp, vertical = 10.dp),
+                        ) { Text("Abrir no mapa / navegar", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                    }
+                    DISHES -> Column(Modifier.padding(16.dp)) {
+                        Text("Pratos a provar", color = GoaColors.Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(8.dp))
+                        for (d in tour.dishes) {
+                            Text(d.name, color = GoaColors.Ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
+                            Text(d.desc, color = GoaColors.Ink, fontSize = 15.sp, lineHeight = 21.sp)
+                            if (d.where.isNotBlank()) Text("Onde: ${d.where}", color = GoaColors.Muted, fontSize = 13.sp)
+                        }
+                    }
+                }
+            }
+            HorizontalDivider(color = GoaColors.Line)
+            Box(Modifier.fillMaxWidth().clickable(onClick = onClose).padding(14.dp), contentAlignment = Alignment.Center) {
+                Text("Fechar", color = GoaColors.Teal, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+@Composable
+fun Field(label: String, value: String) {
+    if (value.isBlank()) return
+    Text(label.uppercase(), color = GoaColors.Muted, fontSize = 12.sp, letterSpacing = 1.sp, modifier = Modifier.padding(top = 14.dp))
+    Text(value, color = GoaColors.Ink, fontSize = 15.sp, lineHeight = 21.sp)
+}
+
+@Composable
+fun PointRow(w: Waypoint, ui: UiState, onOpen: () -> Unit, onPlay: () -> Unit) {
     val playing = ui.currentId == w.id
     val played = w.id in ui.played
     Column(Modifier.background(if (playing) GoaColors.Playing else Color.Transparent)) {
@@ -214,13 +366,17 @@ fun PointRow(w: Waypoint, ui: UiState, onCenter: () -> Unit, onPlay: () -> Unit)
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier.size(28.dp).clip(CircleShape).background(if (played) GoaColors.Done else GoaColors.Teal),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(if (played) "✓" else if (w.isIntro) "i" else w.number.toString(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            val badgeColor = if (played) GoaColors.Done else GoaColors.Teal
+            val badgeText = if (played) "✓" else w.badge
+            if (w.photo != null) {
+                Box(Modifier.size(64.dp, 52.dp).clickable(onClick = onOpen)) {
+                    AssetImage(w.photo, 8, Modifier.size(60.dp, 48.dp).clip(RoundedCornerShape(8.dp)).align(Alignment.TopStart))
+                    Badge(badgeText, badgeColor, Modifier.align(Alignment.BottomEnd))
+                }
+            } else {
+                Badge(badgeText, badgeColor)
             }
-            Column(Modifier.weight(1f).padding(horizontal = 10.dp).clickable(onClick = onCenter)) {
+            Column(Modifier.weight(1f).padding(horizontal = 10.dp).clickable(onClick = onOpen)) {
                 Text(w.name, color = GoaColors.Ink, fontWeight = FontWeight.SemiBold)
                 val sub = when {
                     w.isIntro -> "Toca ao começar. Boa para ouvir no carro."

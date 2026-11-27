@@ -14,8 +14,8 @@ android {
         applicationId = "io.github.zepinto.goaviagem"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     buildTypes {
         release {
@@ -36,7 +36,7 @@ android {
     }
 }
 
-// waypoints.json and audio/*.mp3 live at the root of the repository (the web version
+// waypoints.json, audio/*.mp3 and fotos/*.jpg live at the root of the repository (the web version
 // uses them too); they are copied into the APK's assets at build time.
 abstract class TourAssetsTask : DefaultTask() {
     @get:InputFiles
@@ -55,7 +55,7 @@ abstract class TourAssetsTask : DefaultTask() {
     @TaskAction
     fun copy() {
         fileOps.sync {
-            from(tourRoot) { include("waypoints.json", "audio/*.mp3") }
+            from(tourRoot) { include("waypoints.json", "audio/*.mp3", "fotos/*.jpg") }
             into(outputDir)
         }
     }
@@ -64,7 +64,11 @@ abstract class TourAssetsTask : DefaultTask() {
 val tourAssets = tasks.register<TourAssetsTask>("tourAssets") {
     val root = rootProject.layout.projectDirectory.dir("..")
     tourRoot.set(root)
-    tourFiles.from(root.file("waypoints.json"), root.dir("audio").asFileTree.matching { include("*.mp3") })
+    tourFiles.from(
+        root.file("waypoints.json"),
+        root.dir("audio").asFileTree.matching { include("*.mp3") },
+        root.dir("fotos").asFileTree.matching { include("*.jpg") },
+    )
 }
 
 androidComponents {

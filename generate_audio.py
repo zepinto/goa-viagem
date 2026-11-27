@@ -75,7 +75,8 @@ def main():
         return
 
     data = json.loads((HERE / "waypoints.json").read_text(encoding="utf-8"))
-    points = ([data["intro"]] if data.get("intro") else []) + data["points"]
+    food_audio = (data.get("food") or {}).get("audio")
+    points = ([data["intro"]] if data.get("intro") else []) + data["points"] + ([food_audio] if food_audio else [])
     if args.only:
         points = [p for p in points if p["id"] == args.only]
         if not points:

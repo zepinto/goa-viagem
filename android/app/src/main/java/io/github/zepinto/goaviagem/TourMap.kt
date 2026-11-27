@@ -16,7 +16,13 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polygon
 
 /** The osmdroid map: one circle (the geofence) and one numbered marker per point, and "me". */
-class TourMap(private val ctx: Context, private val tour: Tour, onSimTap: (GeoPoint) -> Unit) {
+class TourMap(
+    private val ctx: Context,
+    private val tour: Tour,
+    onSimTap: (GeoPoint) -> Unit,
+    onOpenPoint: (Waypoint) -> Unit,
+    onOpenPlace: (FoodPlace) -> Unit,
+) {
     val view = MapView(ctx)
     private val markers = mutableMapOf<String, Marker>()
     private val marked = mutableMapOf<String, Int>()
@@ -58,8 +64,19 @@ class TourMap(private val ctx: Context, private val tour: Tour, onSimTap: (GeoPo
                 title = "${w.number}. ${w.name}"
                 snippet = if (w.approx) "posição aproximada" else null
             }
+            m.setOnMarkerClickListener { _, _ -> onOpenPoint(w); true }
             markers[w.id] = m
             view.overlays.add(m)
+        }
+        for (f in tour.places) {
+            if (f.lat.isNaN() || f.lon.isNaN()) continue
+            view.overlays.add(Marker(view).apply {
+                position = GeoPoint(f.lat, f.lon)
+                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                icon = foodIcon()
+                title = f.name
+                setOnMarkerClickListener { _, _ -> onOpenPlace(f); true }
+            })
         }
         meRing.fillPaint.color = Color.argb(20, 0x2A, 0x7D, 0xE1)
         meRing.outlinePaint.color = Color.argb(120, 0x2A, 0x7D, 0xE1)
@@ -103,8 +120,11 @@ class TourMap(private val ctx: Context, private val tour: Tour, onSimTap: (GeoPo
         view.invalidate()
     }
 
-    fun centerOn(w: Waypoint) {
-        view.controller.animateTo(GeoPoint(w.lat, w.lon), 17.0, 600L)
+    fun centerOn(w: Waypoint) = centerOn(w.lat, w.lon)
+
+    fun centerOn(lat: Double, lon: Double) {
+        if (lat.isNaN() || lon.isNaN()) return
+        view.controller.animateTo(GeoPoint(lat, lon), 17.0, 600L)
     }
 
     private fun numbered(label: String, color: Int): BitmapDrawable {
@@ -121,6 +141,21 @@ class TourMap(private val ctx: Context, private val tour: Tour, onSimTap: (GeoPo
         p.isFakeBoldText = true
         p.textAlign = Paint.Align.CENTER
         c.drawText(label, s / 2f, s / 2f - (p.descent() + p.ascent()) / 2, p)
+        return BitmapDrawable(ctx.resources, b)
+    }
+
+    private fun foodIcon(): BitmapDrawable {
+        val s = (26 * density).toInt()
+        val b = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888)
+        val c = Canvas(b)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color = GoaColors.OCHRE
+        c.drawCircle(s / 2f, s / 2f, s / 2f, p)
+        p.color = Color.WHITE
+        c.drawCircle(s / 2f, s / 2f, s / 2f - 2f * density, p)
+        p.textSize = 14 * density
+        p.textAlign = Paint.Align.CENTER
+        c.drawText("🍴", s / 2f, s / 2f - (p.descent() + p.ascent()) / 2, p)
         return BitmapDrawable(ctx.resources, b)
     }
 

@@ -10,6 +10,7 @@ Página web que toca uma história em português quando chegam a cada ponto.
 - `generate_audio.py`: gera a narração `voz/<id>.mp3` com a ElevenLabs
 - `make_music.py`: gera a música de fundo `musica/*.mp3` (ElevenLabs Music, instrumental goesa)
 - `mix_audio.py`: junta voz e música em `audio/<id>.mp3`, que é o que a página e a app tocam
+- `fotos/`: uma foto de cada ponto (Wikimedia Commons; autores e licenças em `fotos/CREDITOS.md`)
 - `android/`: a app Android nativa (mesmos pontos e MP3, funciona com o ecrã bloqueado)
 
 ## 1. Gerar o áudio
@@ -53,6 +54,20 @@ repositório, enviar esta pasta (incluindo `audio/`) e ativar Pages no ramo prin
 1. Com Wi-Fi, abrir a página no telemóvel e carregar em **Guardar offline**.
 2. Em Velha Goa, abrir a página, carregar em **Começar** e autorizar a localização.
 3. Manter o ecrã ligado e a página à frente.
+
+## Fotos e onde comer
+
+Cada ponto tem foto (campos `photo` e `credit` em `waypoints.json`). Tocar no nome ou na foto
+abre a ficha: foto, texto da história e botão para ouvir.
+
+A secção `food` de `waypoints.json` tem:
+
+- `audio`: "O que comer em Goa", narrado como os pontos (`13-onde-comer.mp3`), só toca à mão;
+- `dishes`: 20 pratos e bebidas goesas, com onde os provar;
+- `places`: 13 restaurantes, pastelarias e bares em Velha Goa e Pangim, com o que pedir,
+  horário, morada e coordenadas (alfinetes 🍴 no mapa). Verificados como abertos em novembro de
+  2026; os horários mudam, por isso telefonem antes de ir a Velha Goa. Por volta de 3 de
+  dezembro (festa de São Francisco Xavier), Velha Goa enche e os restaurantes também.
 
 ## App Android
 

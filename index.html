@@ -33,6 +33,27 @@
   #gate h1 { font-size: 28px; margin: 0 0 8px; }
   #gate p { margin: 0 0 14px; opacity: .9; }
   #start { margin-top: 10px; padding: 16px; border: 0; border-radius: 12px; background: var(--ochre); color: #fff; font: inherit; font-size: 18px; font-weight: 700; }
+  .thumb { flex: none; position: relative; width: 64px; height: 52px; }
+  .thumb img { width: 60px; height: 48px; object-fit: cover; border-radius: 8px; display: block; }
+  .thumb .num { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; border: 2px solid #fff; font-size: 12px; }
+  .pt .ico { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ochre); display: grid; place-items: center; font-size: 14px; }
+  .pt .info { cursor: pointer; }
+  .pt .go { flex: none; color: var(--muted); font-size: 22px; }
+  .food-pin { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid var(--ochre); display: grid; place-items: center; font-size: 13px; }
+  #sheet { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; }
+  #sheet.open { display: flex; }
+  #sheet .card { background: var(--sand); width: min(94vw, 640px); max-height: 90vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  #sheet .body { overflow-y: auto; flex: 1; }
+  #sheet img { width: 100%; display: block; }
+  #sheet .credit { font-size: 11px; color: var(--muted); padding: 4px 16px; }
+  #sheet .content { padding: 16px; }
+  #sheet h3 { margin: 0; font-size: 22px; }
+  #sheet .sub { color: var(--muted); font-size: 14px; }
+  #sheet .text { font-size: 16px; line-height: 1.45; white-space: pre-wrap; }
+  #sheet .label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+  #sheet .pill { display: inline-block; margin: 12px 0; border: 0; border-radius: 999px; padding: 10px 18px; background: var(--ochre); color: #fff; font: inherit; font-weight: 600; text-decoration: none; }
+  #sheet .close { border: 0; border-top: 1px solid var(--line); background: transparent; padding: 14px; font: inherit; font-weight: 600; color: var(--teal); }
+  #sheet .dish { margin-top: 10px; }
   .me { width: 16px; height: 16px; border-radius: 50%; background: #2a7de1; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(42,125,225,.4); }
 </style>
 </head>
@@ -62,6 +83,8 @@
   <button id="reset">Repor ouvidos</button>
 </div>
 
+<div id="sheet"><div class="card"><div class="body" id="sheetBody"></div><button class="close" id="sheetClose">Fechar</button></div></div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function () {
@@ -73,6 +96,7 @@
 
   var points = [];
   var intro = null;
+  var food = { audio: null, dishes: [], places: [] };
   var played = loadPlayed();
   var pos = null;
   var current = null;              // ponto a tocar
@@ -143,6 +167,13 @@
       var li = document.createElement('li');
       li.className = 'pt' + (played.has(w.id) ? ' played' : '') + (current && current.id === w.id ? ' playing' : '');
       var num = document.createElement('div'); num.className = 'num'; num.textContent = played.has(w.id) ? '✓' : (i + 1);
+      var lead = num;
+      if (w.photo) {
+        lead = document.createElement('div'); lead.className = 'thumb';
+        var im = document.createElement('img'); im.src = w.photo; im.alt = ''; im.loading = 'lazy';
+        lead.appendChild(im); lead.appendChild(num);
+        lead.onclick = function () { openPoint(w); };
+      }
       var info = document.createElement('div'); info.className = 'info';
       var name = document.createElement('div'); name.className = 'name'; name.textContent = w.name;
       var dist = document.createElement('div'); dist.className = 'dist';
@@ -154,9 +185,103 @@
       btn.onclick = function () {
         if (current && current.id === w.id) stop(); else play(w, true);
       };
-      info.onclick = function () { if (map) map.setView([w.lat, w.lon], 17); };
-      li.appendChild(num); li.appendChild(info); li.appendChild(btn);
+      info.onclick = function () { if (map) map.setView([w.lat, w.lon], 17); openPoint(w); };
+      li.appendChild(lead); li.appendChild(info); li.appendChild(btn);
       ul.appendChild(li);
+    });
+    renderFood(ul);
+  }
+
+  function infoRow(ul, icon, title, sub, onOpen, playItem) {
+    var li = document.createElement('li');
+    li.className = 'pt' + (playItem && current && current.id === playItem.id ? ' playing' : '');
+    var ic = document.createElement('div'); ic.className = 'ico'; ic.textContent = icon;
+    var info = document.createElement('div'); info.className = 'info';
+    var t = document.createElement('div'); t.className = 'name'; t.textContent = title;
+    var s = document.createElement('div'); s.className = 'dist'; s.textContent = sub || '';
+    info.appendChild(t); info.appendChild(s);
+    info.onclick = onOpen;
+    li.appendChild(ic); li.appendChild(info);
+    if (playItem) {
+      var b = document.createElement('button');
+      b.setAttribute('aria-label', 'Ouvir ' + playItem.name);
+      b.textContent = current && current.id === playItem.id ? '■' : '▶';
+      b.onclick = function () { if (current && current.id === playItem.id) stop(); else play(playItem, true); };
+      li.appendChild(b);
+    } else {
+      var go = document.createElement('div'); go.className = 'go'; go.textContent = '›'; li.appendChild(go);
+    }
+    ul.appendChild(li);
+  }
+
+  function renderFood(ul) {
+    if (!food.audio && !food.places.length) return;
+    var h = document.createElement('h2'); h.textContent = 'Onde comer'; ul.appendChild(h);
+    if (food.audio) infoRow(ul, '🍴', food.audio.name, 'Para ouvir à mesa ou no caminho', function () { openPoint(food.audio); }, food.audio);
+    if (food.dishes.length) infoRow(ul, '🥘', 'Pratos a provar', food.dishes.length + ' pratos e bebidas goesas', openDishes);
+    var area = null;
+    food.places.forEach(function (f) {
+      if (f.area !== area) { area = f.area; var h2 = document.createElement('h2'); h2.textContent = 'Onde comer · ' + area; ul.appendChild(h2); }
+      var sub = [f.kind, f.price].filter(Boolean).join(' · ');
+      if (pos && f.lat != null) sub += ' · ' + fmt(distance(pos.lat, pos.lon, f.lat, f.lon));
+      infoRow(ul, '🍴', f.name, sub, function () { if (map && f.lat != null) map.setView([f.lat, f.lon], 17); openPlace(f); });
+    });
+  }
+
+  // ---------- Fichas ----------
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function openSheet(build) { var b = $('sheetBody'); b.innerHTML = ''; b.scrollTop = 0; build(b); $('sheet').classList.add('open'); }
+  function closeSheet() { $('sheet').classList.remove('open'); }
+  $('sheetClose').onclick = closeSheet;
+  $('sheet').onclick = function (e) { if (e.target === $('sheet')) closeSheet(); };
+
+  function openPoint(w) {
+    openSheet(function (b) {
+      if (w.photo) { var im = el('img'); im.src = w.photo; im.alt = w.name; b.appendChild(im); }
+      if (w.credit) b.appendChild(el('div', 'credit', 'Foto: ' + w.credit));
+      var c = el('div', 'content');
+      var n = points.indexOf(w);
+      c.appendChild(el('h3', null, (n >= 0 ? (n + 1) + '. ' : '') + w.name));
+      if (w.area) c.appendChild(el('div', 'sub', w.area + (w.approx ? ' · posição aproximada' : '')));
+      var p = el('button', 'pill', current && current.id === w.id ? '■  Parar' : '▶  Ouvir');
+      p.onclick = function () { if (current && current.id === w.id) stop(); else play(w, true); closeSheet(); };
+      c.appendChild(p);
+      c.appendChild(el('div', 'text', w.text));
+      b.appendChild(c);
+    });
+  }
+
+  function openPlace(f) {
+    openSheet(function (b) {
+      var c = el('div', 'content');
+      c.appendChild(el('h3', null, f.name));
+      c.appendChild(el('div', 'sub', [f.kind, f.price, f.area].filter(Boolean).join(' · ')));
+      if (f.why) { var w = el('div', 'text', f.why); w.style.marginTop = '12px'; c.appendChild(w); }
+      [['O que pedir', f.order], ['Horário', f.hours], ['Morada', f.address]].forEach(function (kv) {
+        if (!kv[1]) return; c.appendChild(el('div', 'label', kv[0])); c.appendChild(el('div', 'text', kv[1]));
+      });
+      if (f.lat != null) {
+        var a = el('a', 'pill', 'Abrir no Google Maps');
+        a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(f.name + ', ' + (f.address || f.area + ', Goa'));
+        a.target = '_blank'; a.rel = 'noopener';
+        c.appendChild(a);
+      }
+      b.appendChild(c);
+    });
+  }
+
+  function openDishes() {
+    openSheet(function (b) {
+      var c = el('div', 'content');
+      c.appendChild(el('h3', null, 'Pratos a provar'));
+      food.dishes.forEach(function (d) {
+        var box = el('div', 'dish');
+        box.appendChild(el('div', 'name', d.name));
+        box.appendChild(el('div', 'text', d.desc));
+        if (d.where) box.appendChild(el('div', 'sub', 'Onde: ' + d.where));
+        c.appendChild(box);
+      });
+      b.appendChild(c);
     });
   }
 
@@ -169,8 +294,12 @@
     }).addTo(map);
     points.forEach(function (w, i) {
       L.circle([w.lat, w.lon], { radius: w.radius, color: '#c98a2b', weight: 1, fillOpacity: .15 }).addTo(map);
-      markers[w.id] = L.marker([w.lat, w.lon]).addTo(map)
-        .bindPopup('<b>' + (i + 1) + '. ' + w.name + '</b>' + (w.approx ? '<br>posição aproximada' : ''));
+      markers[w.id] = L.marker([w.lat, w.lon]).addTo(map).on('click', function () { openPoint(w); });
+    });
+    food.places.forEach(function (f) {
+      if (f.lat == null) return;
+      L.marker([f.lat, f.lon], { icon: L.divIcon({ className: '', html: '<div class="food-pin">🍴</div>', iconSize: [24, 24], iconAnchor: [12, 12] }) })
+        .addTo(map).on('click', function () { openPlace(f); });
     });
     if (SIM) map.on('click', function (e) { onPosition(e.latlng.lat, e.latlng.lng, 5); });
   }
@@ -299,7 +428,9 @@
     if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
       btn.textContent = 'Recarreguem e tentem de novo'; return;
     }
-    var urls = (intro ? [intro] : []).concat(points).map(function (w) { return 'audio/' + w.id + '.mp3'; });
+    var all = (intro ? [intro] : []).concat(points).concat(food.audio ? [food.audio] : []);
+    var urls = all.map(function (w) { return 'audio/' + w.id + '.mp3'; })
+      .concat(all.filter(function (w) { return w.photo; }).map(function (w) { return w.photo; }));
     var tiles = tileUrls();
     var ok = 0, total = urls.length + tiles.length;
     btn.disabled = true;
@@ -336,6 +467,7 @@
     .then(function (data) {
       points = data.points;
       intro = data.intro || null;
+      if (data.food) food = { audio: data.food.audio || null, dishes: data.food.dishes || [], places: data.food.places || [] };
       renderList();
       if (window.L) initMap();
       watch();
