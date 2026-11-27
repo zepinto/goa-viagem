@@ -1,0 +1,130 @@
+{
+  "title": "Velha Goa e Fontainhas",
+  "intro": {
+    "id": "00-introducao",
+    "name": "Introdução: Goa em três minutos",
+    "text": "Antes de começarmos, três minutos de contexto, para depois poderem fazer boa figura. Goa não começou em 1510. Muito antes de cá chegar um português, isto já era um porto disputado. Durante mais de trezentos anos mandou aqui a dinastia hindu dos Kadambas. Depois vieram os sultões do Decão, o império de Vijayanagara, outra vez os sultões, e por fim Adil Shah, de Bijapur. O grande negócio da terra eram os cavalos: vinham da Arábia de barco e vendiam-se aqui, a peso de ouro, aos exércitos do interior. Uma espécie de stand de automóveis de luxo, mas com feno. É então que aparece Afonso de Albuquerque. Tomou a cidade no início de 1510, perdeu-a uns meses depois, e voltou a tomá-la a 25 de novembro, com a ajuda de Timoja, um corsário hindu que não morria de amores pelo sultão. Goa tornou-se a capital do Estado da Índia, que ia de Moçambique a Macau. Os portugueses trouxeram igrejas, conventos e a Inquisição, e destruíram templos. Também trouxeram coisas mais consensuais: o pão, o caju e, sobretudo, a malagueta, que veio das Américas. Sim, a comida indiana picante é, em parte, culpa nossa. De nada. A festa não durou. Vieram os bloqueios holandeses e as epidemias, e a cidade foi-se esvaziando, até a capital passar para Pangim em 1843. Portugal ficou aqui 451 anos, mais do dobro do tempo que os ingleses mandaram na Índia. Em dezembro de 1961 o exército indiano entrou, e em 36 horas estava tudo resolvido. Salazar tinha ordenado resistência até ao último homem. O governador, Vassalo e Silva, fez as contas, achou melhor não, e rendeu-se. Portugal só reconheceu a situação em 1974. E desde então? Em 1967 os goeses votaram para não serem absorvidos pelo estado vizinho de Maharashtra, e em 1987 Goa tornou-se um estado, com o concani como língua oficial. Vieram os hippies, depois os voos charter, depois os casinos. Hoje é o estado mais pequeno da Índia e um dos mais ricos. O português quase desapareceu das ruas, mas ficou nos apelidos, na cozinha, no código civil e no passaporte: muitos goeses têm direito à nacionalidade portuguesa, e usam-no. Por isso, se alguém vos responder em português, não se admirem. Vamos a isto."
+  },
+  "points": [
+    {
+      "id": "01-bom-jesus",
+      "name": "Basílica do Bom Jesus",
+      "area": "Velha Goa",
+      "lat": 15.50087,
+      "lon": 73.91151,
+      "radius": 50,
+      "approx": false,
+      "text": "Bem-vindos à Basílica do Bom Jesus, a igreja mais famosa de Goa e a única que parece ter saído de casa sem se maquilhar. Não é desleixo: em 1950 alguém achou boa ideia tirar o reboco, e a pedra de laterite ficou à vista desde então. Foi construída pelos jesuítas entre 1594 e 1605. Lá dentro, à direita do altar, mora a grande celebridade local: São Francisco Xavier. Morreu em 1552 numa ilha ao largo da China, e desde então já viajou mais do que muita gente viva: foi enterrado, desenterrado, levado para Malaca e finalmente trazido para Goa. O túmulo de mármore e bronze foi um presente de Cosme terceiro de Médicis, grão-duque da Toscana, e demorou dez anos a fazer em Florença. Ainda hoje há encomendas que demoram mais. O corpo é mostrado ao público de dez em dez anos. A festa do santo é a 3 de dezembro, por isso, se virem uma multidão à porta, não é para vocês. Ombros e joelhos tapados, e toca a entrar."
+    },
+    {
+      "id": "02-se-catedral",
+      "name": "Sé Catedral de Santa Catarina",
+      "area": "Velha Goa",
+      "lat": 15.50377,
+      "lon": 73.91233,
+      "radius": 45,
+      "approx": false,
+      "text": "Esta é a Sé Catedral, dedicada a Santa Catarina. Porquê Santa Catarina? Porque Afonso de Albuquerque conquistou Goa a 25 de novembro de 1510, dia da santa, e na altura era assim que se escolhiam os nomes: olhava-se para o calendário. A obra começou em 1562 e acabou em 1619. Cinquenta e sete anos. Quem já fez obras em casa percebe. É uma das maiores igrejas da Ásia, e se a fachada vos parece torta, não é do calor: havia duas torres, mas uma caiu em 1776 e ninguém se deu ao trabalho de a pôr de volta. Na torre sobrevivente está o Sino de Ouro, o maior de Goa. Antes que perguntem: não, não é de ouro. O que é rico é o som. Lá dentro procurem a pia batismal de 1532, que a tradição diz ter sido usada por São Francisco Xavier, e a Cruz dos Milagres, que segundo a lenda foi crescendo sozinha ao longo dos anos. Não confirmámos com fita métrica."
+    },
+    {
+      "id": "03-sao-francisco",
+      "name": "Igreja e Convento de São Francisco de Assis",
+      "area": "Velha Goa",
+      "lat": 15.50313,
+      "lon": 73.91135,
+      "radius": 40,
+      "approx": false,
+      "text": "Mesmo ao lado da Sé, a igreja de São Francisco de Assis. Os franciscanos foram os primeiros a chegar: oito frades, em 1517, e em 1521 já tinham igreja. O edifício atual é de 1661, mas o portal foi reaproveitado do antigo, que os frades não deitavam nada fora. Olhem bem para ele: esfera armilar, cruz de Cristo. É manuelino puro. Parece que alguém trouxe um bocadinho dos Jerónimos na bagagem de mão. Lá dentro há talha dourada até onde a vista alcança e um chão feito de lápides com brasões de famílias portuguesas. Sim, vão andar por cima de fidalgos. Eles já não se importam. O convento ao lado é o Museu Arqueológico, e vale a pena pela galeria de retratos dos vice-reis: dezenas de senhores muito sérios, com ar de quem preferia estar em Lisboa. Há também uma estátua de bronze de Afonso de Albuquerque, com a cara de poucos amigos que lhe valeu a alcunha de o Terrível."
+    },
+    {
+      "id": "04-santa-catarina",
+      "name": "Capela de Santa Catarina",
+      "area": "Velha Goa",
+      "lat": 15.50310,
+      "lon": 73.91040,
+      "radius": 30,
+      "approx": true,
+      "text": "Esta capela pequenina é a prova de que o tamanho não é tudo. Foi aqui que tudo começou: em 1510, mal acabou de conquistar a cidade, Afonso de Albuquerque mandou erguer uma capela junto à porta por onde tinha entrado. Uma espécie de estive aqui, mas em pedra. Durante uns anos foi a única igreja de Goa, e em 1534 o papa promoveu-a a catedral. Deve ter sido das catedrais mais pequenas do mundo, mas do currículo ninguém lho tira. O edifício que veem é de 1550, reconstruído pelo governador Jorge Cabral. A fachada simples, com duas torres baixinhas, fez escola: muitas igrejas goesas copiaram-lhe o estilo. Quase ninguém vem até aqui, por isso aproveitem o sossego. O rio Mandovi fica logo ali abaixo. Era por ele que chegava tudo o que interessava: especiarias, soldados, vice-reis e, com sorte, o correio de Lisboa, com meio ano de atraso."
+    },
+    {
+      "id": "05-sao-caetano",
+      "name": "Igreja de São Caetano",
+      "area": "Velha Goa",
+      "lat": 15.505694,
+      "lon": 73.915333,
+      "radius": 45,
+      "approx": false,
+      "text": "A igreja de São Caetano é o que acontece quando um plano corre mal e acaba bem. Um grupo de frades teatinos italianos foi enviado pelo papa Urbano oitavo para pregar no reino de Golconda. Chegaram lá e disseram-lhes que não, obrigado. Em vez de voltarem para casa, instalaram-se em Goa em 1640 e, como bons italianos, decidiram que, se era para fazer uma igreja, era para fazer em grande: inspiraram-se na basílica de São Pedro, em Roma. Ficou pronta em 1661. Reparem na cúpula e nas colunas coríntias: é um bocadinho do Vaticano à sombra dos coqueiros. Oficialmente chama-se Nossa Senhora da Divina Providência, mas ninguém lhe chama isso. Lá dentro, por baixo da cúpula, há uma plataforma que tapa um poço antigo. Cá fora, procurem um portal de basalto sozinho no relvado. É tudo o que sobra do palácio de Adil Shah, o sultão que mandava em Goa antes de os portugueses aparecerem, e que depois serviu de casa aos vice-reis. Hoje é só uma porta que não vai dar a lado nenhum."
+    },
+    {
+      "id": "06-arco-vice-reis",
+      "name": "Arco dos Vice-Reis",
+      "area": "Velha Goa",
+      "lat": 15.50660,
+      "lon": 73.91400,
+      "radius": 35,
+      "approx": true,
+      "text": "Este é o Arco dos Vice-Reis, a entrada VIP da cidade. Foi mandado construir em 1599 pelo vice-rei Francisco da Gama, que por acaso era bisneto de Vasco da Gama. E quem é que está na estátua do lado do rio? O bisavô, claro. Nada como ter um cargo público para homenagear a família. Do outro lado está Santa Catarina. O protocolo era simples: o novo vice-rei desembarcava no cais, recebia as chaves da cidade, passava por baixo do arco e seguia em cortejo pela Rua Direita, que, como todas as ruas direitas portuguesas, provavelmente não era assim tão direita. Agora imaginem isto cheio de gente: no século dezasseis dizia-se que Goa era maior do que Lisboa, e chamavam-lhe a Roma do Oriente. O arco original ruiu e foi reconstruído em 1954. O cais ao lado continua a funcionar: é de lá que sai o ferry para a ilha de Divar. Sem cortejo e sem chaves da cidade, mas com vista."
+    },
+    {
+      "id": "07-santo-agostinho",
+      "name": "Ruínas de Santo Agostinho",
+      "area": "Velha Goa",
+      "lat": 15.500417,
+      "lon": 73.906611,
+      "radius": 50,
+      "approx": false,
+      "text": "Estão no Monte Santo, diante do que resta da igreja de Santo Agostinho. Aquela torre tem quarenta e seis metros e era uma de quatro. Sim, quatro. Os agostinhos construíram isto entre 1597 e 1602 e não eram de meias medidas. O problema veio em 1835, quando Portugal extinguiu as ordens religiosas. Os frades foram-se embora, ninguém ficou a tomar conta, e o resto é uma lição sobre manutenção de edifícios: a abóbada caiu em 1842 e a fachada foi desabando aos bocados até 1938. O sino safou-se. Acabou na igreja da Imaculada Conceição, em Pangim, onde ainda hoje toca. Vão vê-lo mais logo, digam-lhe olá. E há um mistério resolvido: em 2005 encontraram aqui ossos que análises de ADN ligaram à rainha Ketevan da Geórgia, martirizada na Pérsia em 1624, e cujas relíquias os frades tinham trazido para Goa. Andaram décadas à procura dela. Estava, como as chaves de casa, no último sítio onde se procurou."
+    },
+    {
+      "id": "08-rosario",
+      "name": "Igreja de Nossa Senhora do Rosário",
+      "area": "Velha Goa",
+      "lat": 15.50240,
+      "lon": 73.90420,
+      "radius": 45,
+      "approx": true,
+      "text": "A igreja de Nossa Senhora do Rosário é a avó de todas as igrejas de Velha Goa: construída na década de 1540, é a mais antiga ainda de pé. Conta-se que foi deste alto que Afonso de Albuquerque acompanhou a batalha de 1510, e que prometeu fazer aqui uma igreja se ganhasse. Ganhou, mas morreu entretanto, e quem pagou a promessa foram os que vieram depois. Clássico. Reparem que parece mais um castelo do que uma igreja: torres redondas, poucas janelas, um misto de gótico e manuelino. Na dúvida, construía-se à prova de ataque. Lá dentro, ao lado do altar, está o túmulo de Catarina a Piró, que a tradição diz ter sido a primeira portuguesa a chegar a Goa. A pedra tem motivos bem indianos: uma das primeiras colaborações luso-indianas, muito antes da bebinca e do vindalho. E agora virem-se: lá em baixo corre o Mandovi, e em frente está a ilha de Divar. Foi por esta vista que subiram."
+    },
+    {
+      "id": "09-imaculada-conceicao",
+      "name": "Igreja da Imaculada Conceição",
+      "area": "Pangim",
+      "lat": 15.49856,
+      "lon": 73.82958,
+      "radius": 50,
+      "approx": false,
+      "text": "Bem-vindos a Pangim. Aquela igreja branca no cimo da escadaria é a Imaculada Conceição, a mais fotografada de Goa. Se estiver alguém a posar nos degraus, esperem pela vossa vez. Começou por ser uma capela, em 1541, quando Pangim era só uma aldeia de pescadores. Era a primeira paragem dos marinheiros que chegavam de Lisboa: depois de meio ano no mar, vinham cá agradecer o facto de estarem vivos, e só depois subiam o rio até Goa. A igreja atual é de 1609, e a escadaria em ziguezague veio no século dezanove. Lembram-se do sino das ruínas de Santo Agostinho? Está ali em cima. É o segundo maior de Goa, a seguir ao Sino de Ouro da Sé. Pangim só passou a capital em 1843, com o nome de Nova Goa, depois de as epidemias terem esvaziado a cidade velha. A festa da igreja é a 8 de dezembro: se já houver luzes montadas, é por isso, não é por vocês."
+    },
+    {
+      "id": "10-sao-tome",
+      "name": "São Tomé e Largo dos Correios",
+      "area": "Pangim",
+      "lat": 15.49940,
+      "lon": 73.83200,
+      "radius": 40,
+      "approx": true,
+      "text": "Estão em São Tomé, a porta de entrada das Fontainhas. O edifício dos Correios já foi a Casa do Tabaco, onde se negociava um dos monopólios mais rentáveis do Estado da Índia. Ou seja, o Estado já vivia do tabaco muito antes de isso ser moda. Ao lado ficava a Casa da Moeda, onde se cunhou dinheiro no século dezanove. Tabaco e dinheiro na mesma praça: havia aqui um plano de negócios. O largo tem também uma memória mais pesada: diz-se que foi aqui que executaram os condenados da Conjuração dos Pintos, a revolta de 1787 contra o domínio português. Se algum de vocês for Pinto, não se preocupem, já prescreveu. A partir daqui sigam para sul pelas ruas estreitas e olhem para cima: placas de rua em azulejo, varandas de ferro e janelas com conchas de ostra em vez de vidro, a solução goesa para deixar entrar a luz e deixar o calor à porta."
+    },
+    {
+      "id": "11-rua-31-janeiro",
+      "name": "Fontainhas, Rua 31 de Janeiro",
+      "area": "Pangim",
+      "lat": 15.49680,
+      "lon": 73.83130,
+      "radius": 40,
+      "approx": true,
+      "text": "Estão no coração das Fontainhas, o bairro latino de Pangim. E não, não se enganaram no voo. O bairro nasceu no fim do século dezoito, em terrenos de um goês conhecido como o Mossmikar, que fez fortuna em Moçambique e tinha aqui um palmar. O nome vem de uma fonte na base da colina do Altinho. As cores têm explicação: no tempo português era obrigatório pintar a casa depois de cada monção, e o branco estava reservado às igrejas. Sobraram o ocre, o azul e o vermelho, e os vizinhos trataram de não repetir. Agora leiam a placa da rua: 31 de Janeiro. Ao que tudo indica, em memória da revolta republicana do Porto, em 1891. Tal como a rua do Porto com o mesmo nome, só que esta é plana e hoje não chove. Ainda há por aqui quem fale português em casa, por isso cuidado com os comentários em voz alta. E um pedido dos moradores: fotografias sim, mas sem entrar pelos portões."
+    },
+    {
+      "id": "12-sao-sebastiao",
+      "name": "Capela de São Sebastião",
+      "area": "Pangim",
+      "lat": 15.49520,
+      "lon": 73.83140,
+      "radius": 45,
+      "approx": true,
+      "text": "A capela de São Sebastião, branquinha, no extremo sul das Fontainhas, é de 1818. Por fora é simpática. Lá dentro guarda uma peça com um passado complicado: um crucifixo que veio do Palácio da Inquisição, em Velha Goa. A Inquisição funcionou em Goa de 1560 a 1812, e este Cristo estava na sala do tribunal. Reparem nos olhos: estão abertos, coisa rara num crucifixo. Diz-se que era para os réus sentirem que estavam a ser observados. Uma espécie de videovigilância do século dezasseis. Quando o tribunal acabou, o crucifixo foi para o palácio do governo, em Pangim, e chegou a esta capela em 1918. Em meados de novembro o largo enche-se com a festa de Nossa Senhora do Livramento. E é aqui que termina o passeio. Fizeram Velha Goa e Pangim a pé, com este calor: já merecem uma cerveja gelada e um prato de qualquer coisa com caril. O audioguia despede-se. Gorjetas, só em bebinca."
+    }
+  ]
+}

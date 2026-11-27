@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a3d">
+<title>Audioguia: Velha Goa e Fontainhas</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  :root { --ink:#1d2a2c; --teal:#1f3a3d; --sand:#f6f1e7; --ochre:#c98a2b; --line:#e2d9c8; --muted:#6c7a7c; --done:#5d8a66; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--sand); display: flex; flex-direction: column; }
+  #map { height: 42vh; min-height: 220px; flex: none; background: #dfe7e4; }
+  #status { flex: none; background: var(--teal); color: #fff; padding: 10px 14px; display: flex; gap: 10px; align-items: center; }
+  #status .txt { flex: 1; min-width: 0; }
+  #now { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gps { font-size: 13px; opacity: .8; }
+  #stop { display: none; border: 0; border-radius: 999px; padding: 8px 14px; background: var(--ochre); color: #fff; font: inherit; font-weight: 600; }
+  #list { flex: 1; overflow-y: auto; margin: 0; padding: 0 0 12px; list-style: none; }
+  #list h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 14px 4px; }
+  .pt { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .pt .num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+  .pt.played .num { background: var(--done); }
+  .pt.playing { background: #fbe9c9; }
+  .pt .info { flex: 1; min-width: 0; }
+  .pt .name { font-weight: 600; }
+  .pt .dist { font-size: 13px; color: var(--muted); }
+  .pt button { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--teal); background: #fff; color: var(--teal); font-size: 16px; }
+  #tools { flex: none; display: flex; gap: 8px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+  #tools button { flex: 1; padding: 10px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--sand); font: inherit; font-size: 14px; color: var(--ink); }
+  #gate { position: fixed; inset: 0; z-index: 2000; background: var(--teal); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 28px; }
+  #gate h1 { font-size: 28px; margin: 0 0 8px; }
+  #gate p { margin: 0 0 14px; opacity: .9; }
+  #start { margin-top: 10px; padding: 16px; border: 0; border-radius: 12px; background: var(--ochre); color: #fff; font: inherit; font-size: 18px; font-weight: 700; }
+  .me { width: 16px; height: 16px; border-radius: 50%; background: #2a7de1; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(42,125,225,.4); }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <h1>Velha Goa e Fontainhas</h1>
+  <p>Audioguia por GPS. Cada história começa sozinha quando chegarem ao sítio.</p>
+  <p>Mantenham esta página aberta e o ecrã ligado: o browser deixa de receber a localização com o telemóvel bloqueado.</p>
+  <button id="start">Começar</button>
+</div>
+
+<div id="map"></div>
+
+<div id="status">
+  <div class="txt">
+    <div id="now">À espera de localização</div>
+    <div id="gps">GPS: sem sinal</div>
+  </div>
+  <button id="stop">Parar</button>
+</div>
+
+<ul id="list"></ul>
+
+<div id="tools">
+  <button id="offline">Guardar offline</button>
+  <button id="reset">Repor ouvidos</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var MAX_ACCURACY = 60;           // metros: ignora leituras piores do que isto para disparar
+  var SIM = /[?&]sim=1/.test(location.search);  // ?sim=1: tocar no mapa simula a posicao
+  var STORE = 'goa-audioguia-played';
+
+  var points = [];
+  var intro = null;
+  var played = loadPlayed();
+  var pos = null;
+  var current = null;              // ponto a tocar
+  var queue = [];
+  var started = false;
+  var player = new Audio();
+  var objectUrl = null;
+  var map = null, me = null, meRing = null, markers = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function loadPlayed() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORE) || '[]')); }
+    catch (e) { return new Set(); }
+  }
+  function savePlayed() {
+    try { localStorage.setItem(STORE, JSON.stringify(Array.from(played))); } catch (e) {}
+  }
+
+  // Distancia em metros (haversine)
+  function distance(lat1, lon1, lat2, lon2) {
+    var R = 6371000, rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+
+  // Ponto por ouvir mais proximo cujo raio contem a posicao
+  function pickTrigger(p, pts, done) {
+    var best = null, bestD = Infinity;
+    pts.forEach(function (w) {
+      if (done.has(w.id)) return;
+      var d = distance(p.lat, p.lon, w.lat, w.lon);
+      if (d <= w.radius && d < bestD) { best = w; bestD = d; }
+    });
+    return best;
+  }
+  window.__test = { distance: distance, pickTrigger: pickTrigger };
+
+  function fmt(d) { return d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km'; }
+
+  // ---------- UI ----------
+  function renderList() {
+    var ul = $('list'); ul.innerHTML = '';
+    var area = null;
+    if (intro) {
+      var li0 = document.createElement('li');
+      li0.className = 'pt' + (played.has(intro.id) ? ' played' : '') + (current && current.id === intro.id ? ' playing' : '');
+      var n0 = document.createElement('div'); n0.className = 'num'; n0.textContent = played.has(intro.id) ? '✓' : 'i';
+      var i0 = document.createElement('div'); i0.className = 'info';
+      var t0 = document.createElement('div'); t0.className = 'name'; t0.textContent = intro.name;
+      var d0 = document.createElement('div'); d0.className = 'intro-note'; d0.textContent = 'Toca ao começar. Boa para ouvir no carro.';
+      d0.style.cssText = 'font-size:13px;color:var(--muted)';
+      i0.appendChild(t0); i0.appendChild(d0);
+      var b0 = document.createElement('button');
+      b0.setAttribute('aria-label', 'Ouvir a introdução');
+      b0.textContent = current && current.id === intro.id ? '■' : '▶';
+      b0.onclick = function () { if (current && current.id === intro.id) stop(); else play(intro, true); };
+      li0.appendChild(n0); li0.appendChild(i0); li0.appendChild(b0);
+      ul.appendChild(li0);
+    }
+    points.forEach(function (w, i) {
+      if (w.area !== area) {
+        area = w.area;
+        var h = document.createElement('h2'); h.textContent = area; ul.appendChild(h);
+      }
+      var li = document.createElement('li');
+      li.className = 'pt' + (played.has(w.id) ? ' played' : '') + (current && current.id === w.id ? ' playing' : '');
+      var num = document.createElement('div'); num.className = 'num'; num.textContent = played.has(w.id) ? '✓' : (i + 1);
+      var info = document.createElement('div'); info.className = 'info';
+      var name = document.createElement('div'); name.className = 'name'; name.textContent = w.name;
+      var dist = document.createElement('div'); dist.className = 'dist';
+      dist.textContent = pos ? fmt(distance(pos.lat, pos.lon, w.lat, w.lon)) : '';
+      info.appendChild(name); info.appendChild(dist);
+      var btn = document.createElement('button');
+      btn.setAttribute('aria-label', 'Ouvir ' + w.name);
+      btn.textContent = current && current.id === w.id ? '■' : '▶';
+      btn.onclick = function () {
+        if (current && current.id === w.id) stop(); else play(w, true);
+      };
+      info.onclick = function () { if (map) map.setView([w.lat, w.lon], 17); };
+      li.appendChild(num); li.appendChild(info); li.appendChild(btn);
+      ul.appendChild(li);
+    });
+  }
+
+  function setNow(text) { $('now').textContent = text; }
+
+  function initMap() {
+    map = L.map('map', { zoomControl: false }).setView([points[0].lat, points[0].lon], 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    points.forEach(function (w, i) {
+      L.circle([w.lat, w.lon], { radius: w.radius, color: '#c98a2b', weight: 1, fillOpacity: .15 }).addTo(map);
+      markers[w.id] = L.marker([w.lat, w.lon]).addTo(map)
+        .bindPopup('<b>' + (i + 1) + '. ' + w.name + '</b>' + (w.approx ? '<br>posição aproximada' : ''));
+    });
+    if (SIM) map.on('click', function (e) { onPosition(e.latlng.lat, e.latlng.lng, 5); });
+  }
+
+  // ---------- Audio ----------
+  function play(w, manual) {
+    if (current && !manual) { if (queue.indexOf(w) < 0) queue.push(w); return; }
+    stop(true);
+    current = w;
+    played.add(w.id); savePlayed();
+    setNow('A ouvir: ' + w.name);
+    $('stop').style.display = 'block';
+    renderList();
+    fetch('audio/' + w.id + '.mp3')
+      .then(function (r) { if (!r.ok) throw new Error('sem mp3'); return r.blob(); })
+      .then(function (b) {
+        if (current !== w) return;
+        objectUrl = URL.createObjectURL(b);
+        player.src = objectUrl;
+        return player.play();
+      })
+      .catch(function () { if (current === w) speak(w); });
+  }
+
+  // Recurso se o MP3 nao existir: voz do telemovel
+  function speak(w) {
+    if (!('speechSynthesis' in window)) { finished(); return; }
+    var u = new SpeechSynthesisUtterance(w.text);
+    u.lang = 'pt-PT';
+    u.onend = function () { if (current === w) finished(); };
+    u.onerror = function () { if (current === w) finished(); };
+    speechSynthesis.speak(u);
+  }
+
+  function stop(silent) {
+    player.pause();
+    if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    current = null;
+    $('stop').style.display = 'none';
+    if (!silent) { setNow('Em pausa. Continuem a andar.'); renderList(); }
+  }
+
+  function finished() {
+    current = null;
+    $('stop').style.display = 'none';
+    var next = queue.shift();
+    if (next) { play(next, false); return; }
+    setNow('A caminho do próximo ponto');
+    renderList();
+  }
+  player.addEventListener('ended', finished);
+
+  // ---------- Localizacao ----------
+  function onPosition(lat, lon, acc) {
+    pos = { lat: lat, lon: lon, acc: acc };
+    $('gps').textContent = 'GPS: ±' + Math.round(acc) + ' m' + (SIM ? ' (simulado)' : '');
+    if (map) {
+      if (!me) {
+        me = L.marker([lat, lon], { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }) }).addTo(map);
+        meRing = L.circle([lat, lon], { radius: acc, color: '#2a7de1', weight: 1, fillOpacity: .08 }).addTo(map);
+        if (!SIM) map.setView([lat, lon], 17);
+      } else {
+        me.setLatLng([lat, lon]); meRing.setLatLng([lat, lon]); meRing.setRadius(acc);
+      }
+    }
+    if (started && acc <= MAX_ACCURACY) {
+      var w = pickTrigger(pos, points, played);
+      if (w) play(w, false);
+    }
+    if (!current) renderList(); else updateDistances();
+  }
+
+  function updateDistances() {
+    var rows = document.querySelectorAll('#list .pt .dist');
+    points.forEach(function (w, i) {
+      if (rows[i] && pos) rows[i].textContent = fmt(distance(pos.lat, pos.lon, w.lat, w.lon));
+    });
+  }
+
+  function watch() {
+    if (SIM) { $('gps').textContent = 'Modo simulação: toquem no mapa'; return; }
+    if (!('geolocation' in navigator)) { $('gps').textContent = 'Este browser não tem localização'; return; }
+    navigator.geolocation.watchPosition(
+      function (p) { onPosition(p.coords.latitude, p.coords.longitude, p.coords.accuracy); },
+      function (e) { $('gps').textContent = e.code === 1 ? 'Localização recusada: autorizem nas definições' : 'GPS: sem sinal'; },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 }
+    );
+  }
+
+  // Manter o ecra ligado
+  var lock = null;
+  function wake() {
+    if (!('wakeLock' in navigator)) return;
+    navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (started && document.visibilityState === 'visible') wake();
+  });
+
+  // ---------- Offline ----------
+  function tileUrls() {
+    var urls = [];
+    function xy(lat, lon, z) {
+      var n = Math.pow(2, z), r = lat * Math.PI / 180;
+      return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)];
+    }
+    var areas = {};
+    points.forEach(function (w) {
+      var a = areas[w.area] || (areas[w.area] = { s: 90, n: -90, w: 180, e: -180 });
+      a.s = Math.min(a.s, w.lat); a.n = Math.max(a.n, w.lat); a.w = Math.min(a.w, w.lon); a.e = Math.max(a.e, w.lon);
+    });
+    Object.keys(areas).forEach(function (k) {
+      var a = areas[k], pad = 0.002;
+      [15, 16, 17].forEach(function (z) {
+        var tl = xy(a.n + pad, a.w - pad, z), br = xy(a.s - pad, a.e + pad, z);
+        for (var x = tl[0]; x <= br[0]; x++) for (var y = tl[1]; y <= br[1]; y++)
+          urls.push('https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png');
+      });
+    });
+    return urls;
+  }
+
+  function saveOffline() {
+    var btn = $('offline');
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
+      btn.textContent = 'Recarreguem e tentem de novo'; return;
+    }
+    var urls = (intro ? [intro] : []).concat(points).map(function (w) { return 'audio/' + w.id + '.mp3'; });
+    var tiles = tileUrls();
+    var ok = 0, total = urls.length + tiles.length;
+    btn.disabled = true;
+    // Basta pedir os ficheiros: o service worker guarda-os em cache.
+    var jobs = urls.map(function (u) { return fetch(u).then(function (r) { if (r.ok) ok++; }).catch(function () {}); })
+      .concat(tiles.map(function (u) { return fetch(u, { mode: 'no-cors' }).then(function () { ok++; }).catch(function () {}); }));
+    Promise.all(jobs).then(function () {
+      btn.disabled = false;
+      btn.textContent = 'Guardado ' + ok + '/' + total;
+    });
+  }
+
+  // ---------- Arranque ----------
+  $('start').onclick = function () {
+    started = true;
+    $('gate').style.display = 'none';
+    // Desbloqueia o audio com um toque do utilizador
+    player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+    player.play().catch(function () {});
+    if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    wake();
+    if (map) map.invalidateSize();
+    if (intro && !played.has(intro.id)) play(intro, true);
+    if (pos) onPosition(pos.lat, pos.lon, pos.acc);
+  };
+  $('stop').onclick = function () { queue = []; stop(false); };
+  $('offline').onclick = saveOffline;
+  $('reset').onclick = function () { played = new Set(); savePlayed(); renderList(); };
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+  fetch('waypoints.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      points = data.points;
+      intro = data.intro || null;
+      renderList();
+      if (window.L) initMap();
+      watch();
+    })
+    .catch(function () { setNow('Não consegui carregar waypoints.json'); });
+})();
+</script>
+</body>
+</html>
