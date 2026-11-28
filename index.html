@@ -40,6 +40,8 @@
   .pt .info { cursor: pointer; }
   .pt .go { flex: none; color: var(--muted); font-size: 22px; }
   .food-pin { width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid var(--ochre); display: grid; place-items: center; font-size: 13px; }
+  .x-pin { width: 26px; height: 26px; border-radius: 50%; background: #2e6a86; border: 2px solid #fff; color: #fff; display: grid; place-items: center; font: 600 13px system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .pt:not(.played) .num.x { background: #2e6a86; }
   #sheet { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; }
   #sheet.open { display: flex; }
   #sheet .card { background: var(--sand); width: min(94vw, 640px); max-height: 90vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
@@ -97,6 +99,8 @@
   var points = [];
   var intro = null;
   var food = { audio: null, dishes: [], places: [] };
+  var extras = [];                 // para alem do patrimonio: com geofence, letras A, B, C...
+  var culture = { audio: null, tips: [] };
   var played = loadPlayed();
   var pos = null;
   var current = null;              // ponto a tocar
@@ -159,14 +163,14 @@
       li0.appendChild(n0); li0.appendChild(i0); li0.appendChild(b0);
       ul.appendChild(li0);
     }
-    points.forEach(function (w, i) {
-      if (w.area !== area) {
-        area = w.area;
-        var h = document.createElement('h2'); h.textContent = area; ul.appendChild(h);
+    function ptRow(w, label, heading) {
+      if (heading !== area) {
+        area = heading;
+        var h = document.createElement('h2'); h.textContent = heading; ul.appendChild(h);
       }
       var li = document.createElement('li');
       li.className = 'pt' + (played.has(w.id) ? ' played' : '') + (current && current.id === w.id ? ' playing' : '');
-      var num = document.createElement('div'); num.className = 'num'; num.textContent = played.has(w.id) ? '✓' : (i + 1);
+      var num = document.createElement('div'); num.className = 'num' + (extras.indexOf(w) >= 0 ? ' x' : ''); num.textContent = played.has(w.id) ? '✓' : label;
       var lead = num;
       if (w.photo) {
         lead = document.createElement('div'); lead.className = 'thumb';
@@ -188,8 +192,38 @@
       info.onclick = function () { if (map) map.setView([w.lat, w.lon], 17); openPoint(w); };
       li.appendChild(lead); li.appendChild(info); li.appendChild(btn);
       ul.appendChild(li);
-    });
+    }
+    points.forEach(function (w, i) { ptRow(w, i + 1, w.area); });
+    extras.forEach(function (w, i) { ptRow(w, letter(i), 'Para além do património · ' + w.area); });
+    renderCulture(ul);
     renderFood(ul);
+  }
+
+  function letter(i) { return String.fromCharCode(65 + i); }
+  function label(w) {
+    var n = points.indexOf(w); if (n >= 0) return String(n + 1);
+    n = extras.indexOf(w); return n >= 0 ? letter(n) : null;
+  }
+
+  function renderCulture(ul) {
+    if (!culture.audio && !culture.tips.length) return;
+    var h = document.createElement('h2'); h.textContent = 'Choque cultural'; ul.appendChild(h);
+    if (culture.audio) infoRow(ul, '🧭', culture.audio.name, 'Só toca à mão. Boa para ouvir no carro.', function () { openPoint(culture.audio); }, culture.audio);
+    if (culture.tips.length) infoRow(ul, '🧭', 'Guia rápido', culture.tips.length + ' coisas que vão estranhar, e o que fazer', openTips);
+  }
+
+  function openTips() {
+    openSheet(function (b) {
+      var c = el('div', 'content');
+      c.appendChild(el('h3', null, 'Choque cultural'));
+      culture.tips.forEach(function (t) {
+        var box = el('div', 'dish');
+        box.appendChild(el('div', 'name', t.title));
+        box.appendChild(el('div', 'text', t.text));
+        c.appendChild(box);
+      });
+      b.appendChild(c);
+    });
   }
 
   function infoRow(ul, icon, title, sub, onOpen, playItem) {
@@ -240,13 +274,23 @@
       if (w.photo) { var im = el('img'); im.src = w.photo; im.alt = w.name; b.appendChild(im); }
       if (w.credit) b.appendChild(el('div', 'credit', 'Foto: ' + w.credit));
       var c = el('div', 'content');
-      var n = points.indexOf(w);
-      c.appendChild(el('h3', null, (n >= 0 ? (n + 1) + '. ' : '') + w.name));
-      if (w.area) c.appendChild(el('div', 'sub', w.area + (w.approx ? ' · posição aproximada' : '')));
+      var n = label(w);
+      c.appendChild(el('h3', null, (n ? n + '. ' : '') + w.name));
+      var sub = [w.kind, w.area].filter(Boolean).join(' · ') + (w.approx ? ' · posição aproximada' : '');
+      if (sub) c.appendChild(el('div', 'sub', sub));
       var p = el('button', 'pill', current && current.id === w.id ? '■  Parar' : '▶  Ouvir');
       p.onclick = function () { if (current && current.id === w.id) stop(); else play(w, true); closeSheet(); };
       c.appendChild(p);
       c.appendChild(el('div', 'text', w.text));
+      [['Horário e preços', w.hours], ['Dicas', w.tips]].forEach(function (kv) {
+        if (!kv[1]) return; c.appendChild(el('div', 'label', kv[0])); c.appendChild(el('div', 'text', kv[1]));
+      });
+      if (extras.indexOf(w) >= 0) {
+        var a = el('a', 'pill', 'Abrir no Google Maps');
+        a.href = 'https://www.google.com/maps/search/?api=1&query=' + w.lat + ',' + w.lon;
+        a.target = '_blank'; a.rel = 'noopener';
+        c.appendChild(a);
+      }
       b.appendChild(c);
     });
   }
@@ -295,6 +339,11 @@
     points.forEach(function (w, i) {
       L.circle([w.lat, w.lon], { radius: w.radius, color: '#c98a2b', weight: 1, fillOpacity: .15 }).addTo(map);
       markers[w.id] = L.marker([w.lat, w.lon]).addTo(map).on('click', function () { openPoint(w); });
+    });
+    extras.forEach(function (w, i) {
+      L.circle([w.lat, w.lon], { radius: w.radius, color: '#2e6a86', weight: 1, fillOpacity: .12 }).addTo(map);
+      L.marker([w.lat, w.lon], { icon: L.divIcon({ className: '', html: '<div class="x-pin">' + letter(i) + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) })
+        .addTo(map).on('click', function () { openPoint(w); });
     });
     food.places.forEach(function (f) {
       if (f.lat == null) return;
@@ -367,7 +416,7 @@
       }
     }
     if (started && acc <= MAX_ACCURACY) {
-      var w = pickTrigger(pos, points, played);
+      var w = pickTrigger(pos, points.concat(extras), played);
       if (w) play(w, false);
     }
     if (!current) renderList(); else updateDistances();
@@ -375,7 +424,7 @@
 
   function updateDistances() {
     var rows = document.querySelectorAll('#list .pt .dist');
-    points.forEach(function (w, i) {
+    points.concat(extras).forEach(function (w, i) {
       if (rows[i] && pos) rows[i].textContent = fmt(distance(pos.lat, pos.lon, w.lat, w.lon));
     });
   }
@@ -428,7 +477,8 @@
     if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) {
       btn.textContent = 'Recarreguem e tentem de novo'; return;
     }
-    var all = (intro ? [intro] : []).concat(points).concat(food.audio ? [food.audio] : []);
+    var all = (intro ? [intro] : []).concat(points).concat(extras)
+      .concat(food.audio ? [food.audio] : []).concat(culture.audio ? [culture.audio] : []);
     var urls = all.map(function (w) { return 'audio/' + w.id + '.mp3'; })
       .concat(all.filter(function (w) { return w.photo; }).map(function (w) { return w.photo; }));
     var tiles = tileUrls();
@@ -467,6 +517,8 @@
     .then(function (data) {
       points = data.points;
       intro = data.intro || null;
+      extras = data.extras || [];
+      if (data.culture) culture = { audio: data.culture.audio || null, tips: data.culture.tips || [] };
       if (data.food) food = { audio: data.food.audio || null, dishes: data.food.dishes || [], places: data.food.places || [] };
       renderList();
       if (window.L) initMap();

@@ -10,7 +10,7 @@ Página web que toca uma história em português quando chegam a cada ponto.
 - `generate_audio.py`: gera a narração `voz/<id>.mp3` com a ElevenLabs
 - `make_music.py`: gera a música de fundo `musica/*.mp3` (ElevenLabs Music, instrumental goesa)
 - `mix_audio.py`: junta voz e música em `audio/<id>.mp3`, que é o que a página e a app tocam
-- `fotos/`: uma foto de cada ponto (Wikimedia Commons; autores e licenças em `fotos/CREDITOS.md`)
+- `fotos/`: uma foto de cada ponto e de cada extra (Wikimedia Commons; autores e licenças em `fotos/CREDITOS.md`)
 - `android/`: a app Android nativa (mesmos pontos e MP3, funciona com o ecrã bloqueado)
 
 ## 1. Gerar o áudio
@@ -68,6 +68,23 @@ A secção `food` de `waypoints.json` tem:
   horário, morada e coordenadas (alfinetes 🍴 no mapa). Verificados como abertos em novembro de
   2026; os horários mudam, por isso telefonem antes de ir a Velha Goa. Por volta de 3 de
   dezembro (festa de São Francisco Xavier), Velha Goa enche e os restaurantes também.
+
+## Para além do património e choque cultural
+
+A secção `extras` de `waypoints.json` tem 14 sítios que não são igrejas nem monumentos coloniais, com
+letras A–N no mapa (círculos azuis): em Pangim, o mercado municipal, o cais do Mandovi (cruzeiros e
+casinos), o templo de Maruti, Miramar, Dona Paula e a Kala Academy; nas ilhas do Mandovi, o ferry para
+Divar e o santuário de aves de Chorão; em Ponda, os templos de Mangueshi e Shantadurga e uma quinta de
+especiarias; no norte, os mercados de Mapusa, Arpora e Anjuna e as praias de Candolim a Baga; no sul,
+Palolem. Cada um tem foto, história narrada (toca sozinha ao chegar, como os pontos), horário e preços
+e dicas.
+
+A secção `culture` tem "Choque cultural: o que vão estranhar" (`14-choque-cultural.mp3`, só toca à
+mão) e um guia rápido com 20 conselhos: trânsito, abanar da cabeça, mão direita, roupa, água, táxis
+(não há Uber em Goa), dinheiro (o UPI não serve a turistas), regatear, multas, 1961, palavras em
+concani e as festas destes dias. Confirmado em novembro de 2026; o que não se conseguiu confirmar
+(ferry de Divar, entrada de não hindus em Mangueshi, mercados no início da época) está dito nas
+fichas.
 
 ## App Android
 

@@ -22,9 +22,28 @@ data class Waypoint(
     /** Asset path of the photo (fotos/<id>.jpg), if any. */
     val photo: String? = null,
     val credit: String? = null,
+    /** Extras only: what kind of place, hours and prices, practical tips. */
+    val kind: String? = null,
+    val hours: String? = null,
+    val tips: String? = null,
 ) {
+    /** Audio-only items (intro, food talk, culture talk): no position, played by hand. */
     val isIntro get() = number <= 0
-    val badge get() = when { number == 0 -> "i"; number < 0 -> "🍴"; else -> number.toString() }
+    /** "Beyond heritage" places: geofenced like the stops, lettered A, B, C... (number 101, 102...). */
+    val isExtra get() = number > EXTRA_BASE
+    val badge get() = when {
+        number == 0 -> "i"
+        number == FOOD_TALK -> "🍴"
+        number == CULTURE_TALK -> "🧭"
+        isExtra -> ('A' + (number - EXTRA_BASE - 1)).toString()
+        else -> number.toString()
+    }
+
+    companion object {
+        const val FOOD_TALK = -1
+        const val CULTURE_TALK = -2
+        const val EXTRA_BASE = 100
+    }
 }
 
 data class FoodPlace(
@@ -43,6 +62,9 @@ data class FoodPlace(
 
 data class Dish(val name: String, val desc: String, val where: String)
 
+/** One culture-shock tip: a short title and its explanation. */
+data class Tip(val title: String, val text: String)
+
 data class Tour(
     val title: String,
     val intro: Waypoint?,
@@ -50,8 +72,15 @@ data class Tour(
     val foodAudio: Waypoint? = null,
     val dishes: List<Dish> = emptyList(),
     val places: List<FoodPlace> = emptyList(),
+    val extras: List<Waypoint> = emptyList(),
+    val cultureAudio: Waypoint? = null,
+    val tips: List<Tip> = emptyList(),
 ) {
-    fun byId(id: String?): Waypoint? = if (id == null) null else (listOfNotNull(intro, foodAudio) + points).find { it.id == id }
+    /** Everything with a circle on the map: the stops and the extras. */
+    val geofenced: List<Waypoint> get() = points + extras
+
+    fun byId(id: String?): Waypoint? =
+        if (id == null) null else (listOfNotNull(intro, foodAudio, cultureAudio) + points + extras).find { it.id == id }
 }
 
 fun loadTour(ctx: Context): Tour {
@@ -62,10 +91,27 @@ fun loadTour(ctx: Context): Tour {
             it.str("photo"), it.str("credit"))
     }
     val food = json.optJSONObject("food")
-    val foodAudio = food?.optJSONObject("audio")?.let {
-        Waypoint(it.getString("id"), it.getString("name"), "", Double.NaN, Double.NaN, 0.0, false, it.getString("text"), -1,
+    fun talk(o: JSONObject?, number: Int) = o?.let {
+        Waypoint(it.getString("id"), it.getString("name"), "", Double.NaN, Double.NaN, 0.0, false, it.getString("text"), number,
             it.str("photo"), it.str("credit"))
     }
+    val foodAudio = talk(food?.optJSONObject("audio"), Waypoint.FOOD_TALK)
+    val culture = json.optJSONObject("culture")
+    val cultureAudio = talk(culture?.optJSONObject("audio"), Waypoint.CULTURE_TALK)
+    val tips = culture?.optJSONArray("tips")?.let { a ->
+        (0 until a.length()).map { a.getJSONObject(it) }.map { Tip(it.getString("title"), it.str("text") ?: "") }
+    } ?: emptyList()
+    val extras = json.optJSONArray("extras")?.let { a ->
+        (0 until a.length()).map { i ->
+            val p = a.getJSONObject(i)
+            Waypoint(
+                p.getString("id"), p.getString("name"), p.optString("area"),
+                p.getDouble("lat"), p.getDouble("lon"), p.getDouble("radius"),
+                p.optBoolean("approx"), p.getString("text"), Waypoint.EXTRA_BASE + i + 1, p.str("photo"), p.str("credit"),
+                p.str("kind"), p.str("hours"), p.str("tips"),
+            )
+        }
+    } ?: emptyList()
     val dishes = food?.optJSONArray("dishes")?.let { a ->
         (0 until a.length()).map { a.getJSONObject(it) }.map { Dish(it.getString("name"), it.str("desc") ?: "", it.str("where") ?: "") }
     } ?: emptyList()
@@ -87,7 +133,7 @@ fun loadTour(ctx: Context): Tour {
             p.optBoolean("approx"), p.getString("text"), i + 1, p.str("photo"), p.str("credit"),
         )
     }
-    return Tour(json.optString("title"), intro, points, foodAudio, dishes, places)
+    return Tour(json.optString("title"), intro, points, foodAudio, dishes, places, extras, cultureAudio, tips)
 }
 
 /** Distance in metres (haversine). */

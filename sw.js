@@ -1,6 +1,6 @@
 // Cache para uso offline. Ficheiros do proprio site: rede primeiro, cache como
 // recurso. Mapa e bibliotecas externas: cache primeiro.
-const CACHE = 'goa-audioguia-v2';
+const CACHE = 'goa-audioguia-v3';
 const SHELL = ['./', 'index.html', 'waypoints.json'];
 
 self.addEventListener('install', (e) => {

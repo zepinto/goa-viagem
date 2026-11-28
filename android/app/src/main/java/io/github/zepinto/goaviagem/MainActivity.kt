@@ -71,6 +71,7 @@ object GoaColors {
     const val TEAL = 0xFF1F3A3D.toInt()
     const val OCHRE = 0xFFC98A2B.toInt()
     const val DONE = 0xFF5D8A66.toInt()
+    const val LAGOON = 0xFF2E6A86.toInt()
     val Ink = Color(0xFF1D2A2C)
     val Teal = Color(TEAL)
     val Sand = Color(0xFFF6F1E7)
@@ -197,6 +198,16 @@ fun Main(tour: Tour, ui: UiState) {
                     if (w.area != area) { area = w.area; add(w.area) }
                     add(w)
                 }
+                var xarea: String? = null
+                for (w in tour.extras) {
+                    if (w.area != xarea) { xarea = w.area; add("Para além do património · ${w.area}") }
+                    add(w)
+                }
+                if (tour.cultureAudio != null || tour.tips.isNotEmpty()) {
+                    add("Choque cultural")
+                    tour.cultureAudio?.let { add(it) }
+                    if (tour.tips.isNotEmpty()) add(TIPS)
+                }
                 if (tour.foodAudio != null || tour.places.isNotEmpty()) {
                     add("Onde comer")
                     tour.foodAudio?.let { add(it) }
@@ -213,6 +224,7 @@ fun Main(tour: Tour, ui: UiState) {
             items(rows) { r ->
                 when (r) {
                     DISHES -> InfoRow("🥘", "Pratos a provar", "${tour.dishes.size} pratos e bebidas goesas") { detail = DISHES }
+                    TIPS -> InfoRow("🧭", "Guia rápido", "${tour.tips.size} coisas que vão estranhar, e o que fazer") { detail = TIPS }
                     is String -> Text(
                         r.uppercase(), color = GoaColors.Muted, fontSize = 12.sp, letterSpacing = 1.sp,
                         modifier = Modifier.padding(start = 14.dp, top = 14.dp, bottom = 4.dp),
@@ -239,6 +251,7 @@ fun Main(tour: Tour, ui: UiState) {
 }
 
 const val DISHES = "__dishes__"
+const val TIPS = "__tips__"
 
 @Composable
 fun AssetImage(path: String, sample: Int, modifier: Modifier, fit: Boolean = false) {
@@ -302,8 +315,9 @@ fun DetailDialog(item: Any, ui: UiState, tour: Tour, onPlay: (Waypoint) -> Unit,
                             Text("Foto: $it", color = GoaColors.Muted, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
                         }
                         Column(Modifier.padding(16.dp)) {
-                            Text(if (item.isIntro) item.name else "${item.number}. ${item.name}", color = GoaColors.Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                            if (item.area.isNotBlank()) Text(item.area + if (item.approx) " · posição aproximada" else "", color = GoaColors.Muted, fontSize = 14.sp)
+                            Text(if (item.isIntro) item.name else "${item.badge}. ${item.name}", color = GoaColors.Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                            val sub = listOfNotNull(item.kind, item.area.ifBlank { null }).joinToString(" · ") + if (item.approx) " · posição aproximada" else ""
+                            if (sub.isNotBlank()) Text(sub, color = GoaColors.Muted, fontSize = 14.sp)
                             Spacer(Modifier.height(12.dp))
                             val playing = ui.currentId == item.id
                             Box(
@@ -312,6 +326,26 @@ fun DetailDialog(item: Any, ui: UiState, tour: Tour, onPlay: (Waypoint) -> Unit,
                             ) { Text(if (playing) "■  Parar" else "▶  Ouvir", color = Color.White, fontWeight = FontWeight.SemiBold) }
                             Spacer(Modifier.height(14.dp))
                             Text(item.text, color = GoaColors.Ink, fontSize = 16.sp, lineHeight = 23.sp)
+                            Field("Horário e preços", item.hours ?: "")
+                            Field("Dicas", item.tips ?: "")
+                            if (item.isExtra) {
+                                Spacer(Modifier.height(16.dp))
+                                Box(
+                                    Modifier.clip(RoundedCornerShape(999.dp)).background(GoaColors.Ochre).clickable {
+                                        val q = Uri.encode(item.name + ", Goa")
+                                        val uri = Uri.parse("geo:${item.lat},${item.lon}?q=${item.lat},${item.lon}($q)")
+                                        runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                                    }.padding(horizontal = 18.dp, vertical = 10.dp),
+                                ) { Text("Abrir no mapa / navegar", color = Color.White, fontWeight = FontWeight.SemiBold) }
+                            }
+                        }
+                    }
+                    TIPS -> Column(Modifier.padding(16.dp)) {
+                        Text("Choque cultural", color = GoaColors.Ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(8.dp))
+                        for (t in tour.tips) {
+                            Text(t.title, color = GoaColors.Ink, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
+                            Text(t.text, color = GoaColors.Ink, fontSize = 15.sp, lineHeight = 21.sp)
                         }
                     }
                     is FoodPlace -> Column(Modifier.padding(16.dp)) {
@@ -366,7 +400,7 @@ fun PointRow(w: Waypoint, ui: UiState, onOpen: () -> Unit, onPlay: () -> Unit) {
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val badgeColor = if (played) GoaColors.Done else GoaColors.Teal
+            val badgeColor = when { played -> GoaColors.Done; w.isExtra -> Color(GoaColors.LAGOON); else -> GoaColors.Teal }
             val badgeText = if (played) "✓" else w.badge
             if (w.photo != null) {
                 Box(Modifier.size(64.dp, 52.dp).clickable(onClick = onOpen)) {
@@ -379,7 +413,8 @@ fun PointRow(w: Waypoint, ui: UiState, onOpen: () -> Unit, onPlay: () -> Unit) {
             Column(Modifier.weight(1f).padding(horizontal = 10.dp).clickable(onClick = onOpen)) {
                 Text(w.name, color = GoaColors.Ink, fontWeight = FontWeight.SemiBold)
                 val sub = when {
-                    w.isIntro -> "Toca ao começar. Boa para ouvir no carro."
+                    w.number == 0 -> "Toca ao começar. Boa para ouvir no carro."
+                    w.isIntro -> "Só toca à mão. Boa para ouvir no carro."
                     ui.fix != null -> formatDistance(distance(ui.fix.lat, ui.fix.lon, w.lat, w.lon)) + if (w.approx) " · posição aproximada" else ""
                     w.approx -> "posição aproximada"
                     else -> ""

@@ -227,7 +227,7 @@ class TourService : Service(), LocationListener {
             it.copy(fix = Fix(lat, lon, acc, simulated), gps = "GPS: ±${acc.toInt()} m" + if (simulated) " (simulado)" else "")
         }
         if (!TourState.ui.value.running || acc > MAX_ACCURACY) return
-        val w = pickTrigger(lat, lon, tour.points, TourState.ui.value.played) ?: return
+        val w = pickTrigger(lat, lon, tour.geofenced, TourState.ui.value.played) ?: return
         if (current?.id != w.id && queue.none { it.id == w.id }) buzz()
         play(w, manual = false)
     }

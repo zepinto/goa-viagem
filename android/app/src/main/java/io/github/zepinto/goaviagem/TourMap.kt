@@ -15,7 +15,7 @@ import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polygon
 
-/** The osmdroid map: one circle (the geofence) and one numbered marker per point, and "me". */
+/** The osmdroid map: one circle (the geofence) and one numbered (or lettered, for extras) marker per point, and "me". */
 class TourMap(
     private val ctx: Context,
     private val tour: Tour,
@@ -48,20 +48,21 @@ class TourMap(
             }
             override fun longPressHelper(p: GeoPoint) = false
         }))
-        for (w in tour.points) {
+        for (w in tour.geofenced) {
+            val c = if (w.isExtra) GoaColors.LAGOON else GoaColors.OCHRE
             view.overlays.add(Polygon(view).apply {
                 points = Polygon.pointsAsCircle(GeoPoint(w.lat, w.lon), w.radius)
-                fillPaint.color = Color.argb(40, 0xC9, 0x8A, 0x2B)
-                outlinePaint.color = Color.rgb(0xC9, 0x8A, 0x2B)
+                fillPaint.color = Color.argb(40, Color.red(c), Color.green(c), Color.blue(c))
+                outlinePaint.color = c
                 outlinePaint.strokeWidth = 2 * density
                 setOnClickListener { _, _, _ -> false }
             })
         }
-        for (w in tour.points) {
+        for (w in tour.geofenced) {
             val m = Marker(view).apply {
                 position = GeoPoint(w.lat, w.lon)
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                title = "${w.number}. ${w.name}"
+                title = "${w.badge}. ${w.name}"
                 snippet = if (w.approx) "posição aproximada" else null
             }
             m.setOnMarkerClickListener { _, _ -> onOpenPoint(w); true }
@@ -89,14 +90,15 @@ class TourMap(
     }
 
     fun update(ui: UiState) {
-        for (w in tour.points) {
+        for (w in tour.geofenced) {
             val color = when {
                 ui.currentId == w.id -> GoaColors.OCHRE
                 w.id in ui.played -> GoaColors.DONE
+                w.isExtra -> GoaColors.LAGOON
                 else -> GoaColors.TEAL
             }
             if (marked[w.id] != color) {
-                markers[w.id]?.icon = numbered(if (w.id in ui.played && ui.currentId != w.id) "✓" else w.number.toString(), color)
+                markers[w.id]?.icon = numbered(if (w.id in ui.played && ui.currentId != w.id) "✓" else w.badge, color)
                 marked[w.id] = color
             }
         }

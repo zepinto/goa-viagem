@@ -430,5 +430,293 @@
         "address": "854 Martins Building, D. B. Marg, Miramar"
       }
     ]
+  },
+  "extras": [
+    {
+      "id": "e01-mercado-pangim",
+      "name": "Mercado Municipal de Pangim",
+      "area": "Pangim",
+      "lat": 15.4995,
+      "lon": 73.82222,
+      "radius": 60,
+      "kind": "Mercado",
+      "hours": "Todos os dias, mais ou menos das 7h30 às 20h; algumas bancas fecham à tarde. Entrada livre.",
+      "tips": "De manhã, quando o peixe está fresco. Sapatos fechados na secção do peixe (chão molhado). Dinheiro em notas pequenas; regatear com calma. Bom para comprar cajus, especiarias, kokum e pastas de caril. A 5–10 minutos a pé da Igreja da Imaculada Conceição.",
+      "text": "Estamos no Mercado Municipal de Pangim, onde os goeses fazem as compras a sério. Não há aqui monumentos, mas há uma coisa melhor: cheiros. Procurem os cajus, que os portugueses trouxeram do Brasil e que Goa agora vende ao mundo inteiro. Procurem as especiarias, as pastas de caril e o kokum, uma fruta roxa e azeda que vai no caril de peixe e no sol kadi, aquela bebida cor-de-rosa que ajuda a digerir o resto. A secção do peixe está num barracão provisório desde que o edifício antigo foi demolido por ameaçar cair, e o novo ainda não está pronto. Obras atrasadas: mais uma herança portuguesa. Venham de manhã, quando o peixe é fresco, e de sapatos fechados, porque o chão está sempre molhado. Regatear é normal, mas sem exageros: a diferença que vos parece enorme são uns cêntimos. E se alguém vos chamar aunty ou uncle, tia ou tio, não é falta de respeito. É exatamente o contrário.",
+      "photo": "fotos/e01-mercado-pangim.jpg",
+      "credit": "Balou46, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e02-cais-mandovi",
+      "name": "Cais de Santa Mónica e passeio do Mandovi",
+      "area": "Pangim",
+      "lat": 15.49991,
+      "lon": 73.83647,
+      "radius": 60,
+      "kind": "Rio, cruzeiros e casinos",
+      "hours": "Cruzeiro do pôr do sol por volta das 18h–19h (uma hora), cerca de ₹300–500 por pessoa; cruzeiros com jantar mais tarde. Casinos à noite, a partir de cerca de ₹3000 por adulto, com comida e fichas.",
+      "tips": "Comprem os bilhetes no balcão do cais ou online, não aos angariadores da rua. Alguns cruzeiros têm DJ e música alta. Casinos: só maiores de 21 anos nas salas de jogo, com documento de identificação. A pé, o passeio ribeirinho até Campal e Miramar é bonito ao fim da tarde.",
+      "text": "Este é o cais de Santa Mónica, à beira do Mandovi, mesmo por baixo das pontes. Daqui partem os cruzeiros de uma hora ao pôr do sol, por volta das seis da tarde, com música e danças goesas a bordo: dekhni, fugdi e, com sorte, um mandó. Custam entre trezentas e quinhentas rupias e compram-se ao balcão, não aos angariadores da rua. Aqueles navios iluminados no meio do rio são casinos flutuantes. Há aqui uma ironia: pela lei de Goa, os próprios goeses não podem jogar neles; os casinos são para os turistas. E desde este ano ninguém com menos de vinte e um anos entra nas salas de jogo. Se não quiserem barco, sigam a pé pelo passeio do rio até Campal e Miramar, ao fim da tarde, com meia cidade a fazer o mesmo.",
+      "photo": "fotos/e02-cais-mandovi.jpg",
+      "credit": "Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e03-templo-maruti",
+      "name": "Templo de Maruti, Altinho",
+      "area": "Pangim",
+      "lat": 15.49042,
+      "lon": 73.82834,
+      "radius": 50,
+      "approx": true,
+      "kind": "Templo hindu e miradouro",
+      "hours": "Aberto todos os dias; pode fechar por volta das 13h–16h. Entrada livre.",
+      "tips": "Descalços lá dentro, ombros e joelhos tapados, sem fotografias no interior. Subam ao fim da tarde e juntem-no a um passeio pelas Fontainhas. A posição no mapa vem do OpenStreetMap e não foi confirmada por outra fonte.",
+      "text": "Aqui em cima, no monte do Altinho, sobre as Fontainhas, está o templo de Maruti, que é outro nome de Hanuman, o deus macaco do Ramayana, famoso pela força e pela lealdade. Foi construído entre 1931 e 1934, ainda no tempo dos portugueses, e é um bom lembrete de uma coisa que a visita às igrejas faz esquecer: a maioria dos goeses é hindu. Dois em cada três. Uma vez por ano, em janeiro ou fevereiro, há a zatra, a festa do templo, com uma procissão de palanquim que vai parando nas casas hindus do bairro. Descalcem-se à porta, ombros e joelhos tapados, e não fotografem lá dentro. A melhor parte, de qualquer forma, é cá fora: ao fim da tarde, a vista sobre os telhados das Fontainhas e sobre o rio é das mais bonitas de Pangim.",
+      "photo": "fotos/e03-templo-maruti.jpg",
+      "credit": "Vinayaraj, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e04-miramar",
+      "name": "Praia de Miramar",
+      "area": "Pangim",
+      "lat": 15.48289,
+      "lon": 73.80672,
+      "radius": 150,
+      "kind": "Praia da cidade",
+      "hours": "Sempre aberta. Entrada livre.",
+      "tips": "Ao pôr do sol. Não é praia para nadar: correntes fortes (o Ministério dos Negócios Estrangeiros avisa); se entrarem na água, só nas zonas marcadas e com bandeira verde. É uma praia de cidade: fato de banho chama a atenção. Cheia ao fim de semana à tarde. A 10 minutos de táxi do centro.",
+      "text": "Bem-vindos a Miramar, a praia da cidade. No tempo dos portugueses chamava-se Porta de Gaspar Dias, por causa de um forte que aqui havia, mesmo em frente ao de Reis Magos, do outro lado da barra. É aqui que o Mandovi encontra o mar Arábico, e lá ao fundo, no cabo, veem o forte da Aguada. Ao fim da tarde, meia Pangim vem passear para aqui, em família, vestida, de pés na água. Notem bem: vestida. Esta é uma praia de cidade, e um biquíni chama mais a atenção do que gostariam. Para nadar, não é boa ideia: as correntes são fortes, e até o nosso Ministério dos Negócios Estrangeiros avisa. Fiquem pelo pôr do sol, por um petisco de rua, e pelas gaivotas, que nesta altura do ano também vêm passar o inverno.",
+      "photo": "fotos/e04-miramar.jpg",
+      "credit": "Nikhilb239, CC BY 3.0, Wikimedia Commons"
+    },
+    {
+      "id": "e05-dona-paula",
+      "name": "Miradouro de Dona Paula",
+      "area": "Pangim",
+      "lat": 15.45116,
+      "lon": 73.80352,
+      "radius": 80,
+      "kind": "Miradouro",
+      "hours": "Cerca das 6h às 22h (não confirmado). Entrada no cais: ₹50 por adulto, ₹25 dos 10 aos 18 anos.",
+      "tips": "Ao fim da tarde, mas enche. O cais entrou em obras de novo em 2026: pode haver partes fechadas. Regateiem nas bancas de recordações. A 15–20 minutos de táxi de Pangim; juntem-no a Miramar.",
+      "text": "Este é o miradouro de Dona Paula, no cabo entre os rios Mandovi e Zuari. O nome vem de Dona Paula Amaral, uma senhora rica que chegou a Goa em 1744 e ficou conhecida pela caridade. Os guias, claro, preferem a lenda: que se atirou daqui abaixo por amor a um pescador e que, em noites de lua cheia, aparece vestida só com um colar de pérolas. Os historiadores duvidam. Os turistas indianos não, e por isso o sítio está sempre cheio. A estátua branca nas rochas é de 1969, da baronesa Yrse von Leistner, e chama-se Imagem da Índia: uma figura olha para o passado, a outra para o futuro. Do outro lado da baía fica o porto de Mormugão, de onde sai o minério de ferro de Goa. A entrada no cais custa cinquenta rupias, e anda outra vez em obras, por isso pode haver partes fechadas.",
+      "photo": "fotos/e05-dona-paula.jpg",
+      "credit": "Sunandlopes, CC0, Wikimedia Commons"
+    },
+    {
+      "id": "e06-kala-academy",
+      "name": "Kala Academy e Campal",
+      "area": "Pangim",
+      "lat": 15.49421,
+      "lon": 73.81741,
+      "radius": 70,
+      "kind": "Centro de artes (arquitetura moderna)",
+      "hours": "Depende dos espetáculos; vejam o programa em kalaacademygoa.co.in. Exterior livre.",
+      "tips": "Se houver um tiatr (teatro musical em concani) ou um concerto, vale a pena. Daqui, o passeio de Campal segue junto ao rio até Miramar. A 5 minutos de táxi do centro.",
+      "text": "Este edifício baixo, aberto para o rio, é a Kala Academy, a academia de artes de Goa, fundada em 1970. É obra de Charles Correa, o arquiteto de origem goesa mais famoso da Índia, que a desenhou sem escadarias de palácio, para que a cidade entrasse por ela adentro. Tem um auditório, um teatro, uma galeria e escolas de música, dança e teatro. O departamento de música ocidental vem de 1952, ainda do tempo português, e ajuda a explicar porque é que em Goa há tantos violinistas e tantos coros. A remodelação recente deu polémica de primeira página, com a fundação do arquiteto a falar de traição. Vejam o cartaz: se houver um tiatr, o teatro musical em concani, vale a pena, mesmo sem perceber uma palavra. O público percebe por vocês, e ri-se alto. Daqui, o passeio de Campal segue ao longo do rio até Miramar.",
+      "photo": "fotos/e06-kala-academy.jpg",
+      "credit": "Vighneshshirgurkar, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e07-ferry-divar",
+      "name": "Ferry para a ilha de Divar",
+      "area": "Ilhas do Mandovi",
+      "lat": 15.5068,
+      "lon": 73.91345,
+      "radius": 35,
+      "kind": "Ferry e aldeia",
+      "hours": "Ferries mais ou menos das 6h às 21h, de meia em meia hora; a pé costuma ser grátis. Confirmem no cais: esta carreira já esteve parada para obras.",
+      "tips": "A travessia demora poucos minutos. Do lado de lá, táxi ou mota até à igreja da Piedade, ou subam a pé (cerca de 2 km). Evitem os dias à volta de 3 de dezembro (festa de São Francisco Xavier): muito trânsito em Velha Goa. Também há ferries para Divar a partir de Ribandar.",
+      "text": "Aqui fica o cais do ferry para a ilha de Divar, do outro lado do Mandovi. A travessia demora poucos minutos e, a pé, costuma ser grátis. Divar é o contrário de Velha Goa: arrozais, casas indo-portuguesas, galinhas, e quase ninguém. Diz-se que a ilha foi povoada por gente que fugiu das epidemias da cidade. Antes disso, teve o templo de Saptakoteshwar, o deus dos reis Kadamba, destruído mais de uma vez, a última por nós, e reconstruído mais tarde do outro lado do rio. No alto da ilha está a igreja de Nossa Senhora da Piedade, com vista para as torres de Velha Goa. Conta-se que o sino que lhe ofereceram tocava tão alto que partia os vidros, e que foi trocado pelo da Sé. Em agosto há o Bonderam, uma festa de carros alegóricos que nasceu de uma guerra de bandeiras contra os portugueses. Somos sempre os maus da festa.",
+      "photo": "fotos/e07-ferry-divar.jpg",
+      "credit": "Dudva, CC0, Wikimedia Commons"
+    },
+    {
+      "id": "e08-salim-ali",
+      "name": "Santuário de Aves Salim Ali, Chorão",
+      "area": "Ilhas do Mandovi",
+      "lat": 15.51312,
+      "lon": 73.87076,
+      "radius": 60,
+      "kind": "Mangal e aves",
+      "hours": "Cerca das 6h às 18h. Entrada à volta de ₹100 para estrangeiros (valores variam); passeio de barco pelo mangal cerca de ₹750–900 por barco de 10–12 pessoas.",
+      "tips": "Ferry a partir do cais de Ribandar (10–15 minutos de táxi de Pangim). Venham cedo, que os pássaros acordam antes dos turistas; o barco depende da maré. Repelente e, se tiverem, binóculos.",
+      "text": "Chegaram a Chorão. Mesmo ao lado do cais fica a entrada do Santuário de Aves Doutor Salim Ali: cento e setenta e oito hectares de mangal, protegidos desde 1988 e baptizados com o nome do ornitólogo mais famoso da Índia, a quem chamavam o homem dos pássaros. Há um passadiço e uma torre de observação, e o Departamento Florestal faz passeios de barco pelos canais do mangal, conforme a maré. Procurem as garças, os guarda-rios e, na lama, os saltões-do-lodo: uns peixes que andam fora de água e parecem não ter percebido bem a evolução. Na maré baixa também se veem caranguejos com uma pinça enorme, que acenam uns aos outros. Venham cedo, que os pássaros acordam antes dos turistas, e tragam repelente: os mosquitos também gostam muito de mangal.",
+      "photo": "fotos/e08-salim-ali.jpg",
+      "credit": "Gannu03, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e09-mangueshi",
+      "name": "Templos de Mangueshi e Shantadurga",
+      "area": "Ponda",
+      "lat": 15.44489,
+      "lon": 73.96645,
+      "radius": 80,
+      "kind": "Templos hindus",
+      "hours": "Mangueshi: mais ou menos das 6h às 21h30. Shantadurga (Kavlem, cerca de 6 km a sul): mais ou menos das 6h às 20h30, com pausa ao almoço. Entrada livre.",
+      "tips": "Ombros e joelhos tapados (emprestam panos), sapatos fora, sem fotografias no interior. Os não hindus costumam poder entrar no pátio e na sala, mas não no santuário; perguntem à entrada. A 40 minutos de táxi de Pangim; juntem-no à quinta de especiarias.",
+      "text": "Bem-vindos ao templo de Shri Mangueshi, um dos mais importantes de Goa, dedicado a Shiva. A história dele é, no fundo, uma fuga aos portugueses. Por volta de 1560, quando os templos estavam a ser destruídos nas terras da coroa, o lingam, o símbolo de Shiva, foi trazido às escondidas de Cortalim para aqui, Priol, que nessa altura ficava fora do nosso alcance. O templo atual é do século dezoito, renovado várias vezes. Reparem na torre branca de sete andares: é uma torre de lâmpadas, que se acende nas festas. Às segundas-feiras, antes da cerimónia da noite, o deus sai à rua num palanquim. Uma curiosidade: a família da cantora Lata Mangeshkar, a voz de centenas de filmes de Bollywood, tirou o apelido desta aldeia. Uns quilómetros a sul fica o templo de Shantadurga, a deusa que fez as pazes entre Shiva e Vishnu, também trazida para cá a fugir. Descalcem-se, tapem ombros e joelhos, e guardem a máquina lá dentro.",
+      "photo": "fotos/e09-mangueshi.jpg",
+      "credit": "Pranaysahu26, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e10-especiarias",
+      "name": "Quinta de especiarias Sahakari",
+      "area": "Ponda",
+      "lat": 15.40815,
+      "lon": 74.02382,
+      "radius": 120,
+      "kind": "Quinta de especiarias",
+      "hours": "Cerca das 9h às 16h30. ₹400–600 por pessoa, com visita guiada e almoço.",
+      "tips": "De manhã, para acabar no almoço. Sapatos fechados (há degraus e caminhos irregulares) e repelente. Alguns taxistas tentam levar-vos a outra quinta por comissão: insistam na que escolheram. A 50–60 minutos de Pangim; juntem-na aos templos de Ponda.",
+      "text": "Bem-vindos à quinta de especiarias. Aqui percebem de uma vez porque é que os portugueses deram a volta a África: a pimenta, o cardamomo, a noz-moscada, o cravinho e a canela crescem todos à vossa frente, nas árvores e nas trepadeiras. A pimenta, por exemplo, é uma trepadeira que se agarra aos troncos das palmeiras de areca. A visita guiada explica para que serve cada planta, na cozinha e na medicina tradicional, e acaba num almoço goês servido em folha de bananeira e, claro, numa loja. Em algumas quintas, no fim, despejam-vos um copo de água fria pelas costas abaixo. Se acontecer, é tradição, não é ataque. Provem também o caju fresco, o fruto, não a castanha: é dele que se faz o feni.",
+      "photo": "fotos/e10-especiarias.jpg",
+      "credit": "Balou46, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e11-mapusa",
+      "name": "Mercado de Mapusa (sexta-feira)",
+      "area": "Norte de Goa",
+      "lat": 15.58858,
+      "lon": 73.81188,
+      "radius": 120,
+      "kind": "Mercado semanal",
+      "hours": "Todos os dias exceto domingo; o grande dia é sexta-feira, das 8h ao fim da tarde. Entrada livre.",
+      "tips": "Sexta entre as 8h e as 10h. Notas pequenas, regatear, cuidado com os carteiristas. Trânsito péssimo à sexta: deixem o táxi antes e acabem a pé. A 25–30 minutos de Pangim.",
+      "text": "Bem-vindos ao mercado de Mapusa, o grande mercado do norte de Goa. Funciona todos os dias menos ao domingo, mas é à sexta-feira que vem gente de todas as aldeias à volta vender o que produz. Aqui está a Goa que não vem nos postais: chouriço goês pendurado em rosários, tamarindo, kokum, cajus, pastas de especiarias, peixe seco, pickles, pão, potes de barro. O chouriço goês é o primo picante e avinagrado do nosso, e acaba muitas vezes dentro de um pão. É uma boa recordação para levar, desde que a alfândega não repare. Venham cedo, entre as oito e as dez, levem notas pequenas e atenção aos carteiristas. À sexta, o trânsito aqui à volta é infernal: deixem o táxi um pouco antes e acabem a pé.",
+      "photo": "fotos/e11-mapusa.jpg",
+      "credit": "Fredericknoronha, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e12-mercados-noturnos",
+      "name": "Mercado noturno de Arpora e feira de Anjuna",
+      "area": "Norte de Goa",
+      "lat": 15.56697,
+      "lon": 73.76612,
+      "radius": 120,
+      "kind": "Mercados de época",
+      "hours": "Arpora: sábado à noite, das 18h até depois da meia-noite. Anjuna: quarta-feira, das 9h ao fim da tarde. Entrada livre. A época vai de novembro a abril.",
+      "tips": "No início de dezembro a época ainda está a começar e muitas bancas podem estar fechadas: confirmem antes de ir. Regateiem a sério (comecem em metade do preço). Dinheiro, mala à frente. Marquem o táxi de volta. A 35–50 minutos de Pangim.",
+      "text": "Este é o mercado noturno de sábado, em Arpora. Abre ao fim da tarde e vai até depois da meia-noite: centenas de bancas de roupa, joias, artesanato tibetano e de Caxemira, comida de meio mundo e um palco com música ao vivo. O primo diurno é a feira de Anjuna, à quarta-feira, junto à praia. Conta-se que nasceu nos anos setenta com os hippies, que vendiam o que traziam na mochila para pagar a viagem de volta. Hoje vende-se mais ou menos o mesmo em todas as bancas, mas a história é boa. Nos dois mercados regateia-se a sério: comecem em metade do preço e estejam prontos para ir embora, que é quando o preço desce. No início de dezembro a época ainda está a arrancar, por isso confirmem antes de vir se o mercado já abriu.",
+      "photo": "fotos/e12-mercados-noturnos.jpg",
+      "credit": "Ashwin Kumar from Bangalore, India, CC BY-SA 2.0, Wikimedia Commons"
+    },
+    {
+      "id": "e13-praias-norte",
+      "name": "Praias do norte: Candolim, Calangute, Baga",
+      "area": "Norte de Goa",
+      "lat": 15.54249,
+      "lon": 73.75556,
+      "radius": 250,
+      "kind": "Praias",
+      "hours": "Sempre abertas. Espreguiçadeiras normalmente grátis se consumirem na barraca. Forte da Aguada (Sinquerim) mais ou menos das 9h30 às 18h.",
+      "tips": "Candolim é a mais calma, Baga a mais barulhenta. Nadem só entre as bandeiras dos nadadores-salvadores. Combinem o preço das motas de água e do parapente antes. Nada de garrafas na areia: multas a partir de ₹5000. A 30–45 minutos de Pangim.",
+      "text": "Estão em Calangute, a meio de um areal contínuo que vai de Candolim, mais calma, a sul, até Baga, a das discotecas, a norte. Foi por aqui que os hippies chegaram nos anos sessenta, e foi por aqui que, depois deles, chegou toda a gente: barracas, espreguiçadeiras, motas de água e vendedores de tudo. A espreguiçadeira costuma ser grátis se consumirem na barraca. Beber na barraca licenciada é permitido; beber na areia, ou deixar lá garrafas, dá multa, e as multas novas começam nas cinco mil rupias. Nadem só entre as bandeiras dos nadadores-salvadores, que aqui o mar engana. Lá a sul, no cabo, fica o forte da Aguada, de 1612. O nome vem da nascente onde os navios portugueses se abasteciam de água doce antes de seguir viagem. A aguada, portanto. Às vezes as coisas são mesmo o que parecem.",
+      "photo": "fotos/e13-praias-norte.jpg",
+      "credit": "Rupeshsarkar, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "e14-palolem",
+      "name": "Praia de Palolem",
+      "area": "Sul de Goa",
+      "lat": 15.00931,
+      "lon": 74.02423,
+      "radius": 300,
+      "kind": "Praia",
+      "hours": "Sempre aberta. Barco para ver golfinhos cerca de ₹650–800 por pessoa (partilhado); caiaque cerca de ₹600 por hora.",
+      "tips": "Fica a 70 km de Pangim, uma hora e meia a duas horas de táxi: melhor dormir lá uma noite. Golfinhos de manhã cedo. Combinem o preço do barco antes de embarcar. Nadem na zona central, mais calma, e sigam os nadadores-salvadores.",
+      "text": "Bem-vindos a Palolem, uma baía em meia-lua com mais de um quilómetro e meio de areia e coqueiros, já quase no limite sul de Goa. Em 2026 apareceu como a melhor praia da Ásia num índice internacional de praias, o que explica alguma da gente que aqui vão encontrar. A água é calma, boa para nadar, para andar de caiaque ou de prancha. Do areal saem barcos para as praias de Butterfly e de Honeymoon e para ver golfinhos, de manhã cedo, que é quando eles também estão acordados. Combinem o preço antes de subir para o barco. Ao sábado, às vezes, há uma festa em que toda a gente dança de auscultadores, em silêncio. Para quem vê de fora, é das coisas mais estranhas de Goa.",
+      "photo": "fotos/e14-palolem.jpg",
+      "credit": "Alexey Komarov, CC BY 3.0, Wikimedia Commons"
+    }
+  ],
+  "culture": {
+    "audio": {
+      "id": "14-choque-cultural",
+      "name": "Choque cultural: o que vão estranhar",
+      "text": "Choque cultural, ou cinco minutos para não serem apanhados de surpresa. Primeiro, a buzina. Aqui a buzina não é um insulto, é pontuação: quer dizer estou aqui. Conduz-se pela esquerda, por isso, ao atravessar, olhem primeiro para a direita, e depois para todos os lados, porque as motas não leram o código. As vacas têm prioridade, e sabem disso. Os cães de rua são quase sempre pacíficos, mas não lhes façam festas, e se algum vos morder ou arranhar, vão ao médico no mesmo dia. Segundo, a cabeça. Aquele abanar de um lado para o outro, que parece um não, quer dizer sim, ou percebi, ou logo se vê. Ao fim de três dias vão estar a fazê-lo sem dar por isso. Terceiro, as mãos. Come-se, dá-se e recebe-se com a mão direita. A esquerda tem outras funções, que ficam entre ela e a casa de banho, onde em vez de papel costuma haver uma mangueira. Levem lenços. Quarto, a roupa. Nas igrejas e nos templos, ombros e joelhos tapados, e nos templos, sapatos à porta. Fora da praia, os goeses andam mais vestidos do que nós. Quinto, a água: só de garrafa fechada, também para lavar os dentes, e cuidado com o gelo e as saladas cruas. Se pedirem pouco picante, vem picante na mesma, só que menos. Sexto, o dinheiro e os transportes. Em Goa não há Uber: usem a Goa Taxi App, a GoaMiles ou um táxi com o preço combinado antes. Aqui paga-se tudo com o telemóvel, mas esse sistema não funciona para turistas, por isso andem com notas pequenas. Nos mercados regateia-se, a começar em metade; nas lojas com preço marcado, não. Sétimo, a atenção. Vão pedir-vos selfies e olhar para vocês com curiosidade. É simpatia, e podem dizer que não com um sorriso. Mãos dadas, à vontade; beijos em público, nem por isso. Oitavo, o relógio. Entre a uma e as quatro, muitas lojas fecham. É o susegad, que vem do português sossegado, e é a coisa mais goesa que vão encontrar. E por fim, a história. Para a maioria dos goeses, dezembro de 1961 foi uma libertação, e o dia 19 de dezembro é feriado. Não digam quando isto era nosso. Perguntem, e ouçam: cada família tem a sua versão. E se alguém vos disser Dev borem korum, quer dizer obrigado. Respondam o mesmo."
+    },
+    "tips": [
+      {
+        "title": "Trânsito e buzinas",
+        "text": "Conduz-se pela esquerda: ao atravessar, olhem primeiro para a direita e depois para todos os lados. A buzina quer dizer \"estou aqui\", não é zanga. Atravessem devagar e a direito, sem correr: os condutores contam com isso. A carta portuguesa sozinha não chega para alugar mota ou carro, e o capacete é obrigatório."
+      },
+      {
+        "title": "Vacas e cães",
+        "text": "As vacas andam à solta e têm prioridade. Os cães de rua são quase sempre pacíficos, mas não lhes façam festas. Mordidela, arranhão ou lambidela numa ferida: ao médico no mesmo dia, para a vacina da raiva."
+      },
+      {
+        "title": "O abanar da cabeça",
+        "text": "O abanar de um lado para o outro quer dizer \"sim\", \"percebi\" ou \"está bem\", conforme o contexto. Não é um não, nem sempre é um sim firme: se for importante, confirmem por palavras."
+      },
+      {
+        "title": "A mão direita",
+        "text": "Comam, deem e recebam (dinheiro, comida, cartões) com a mão direita. A esquerda é para a casa de banho, onde costuma haver uma mangueira em vez de papel: levem lenços e gel."
+      },
+      {
+        "title": "Roupa e sapatos",
+        "text": "Igrejas e templos: ombros e joelhos tapados, sem chapéu nas igrejas; nos templos, sapatos à porta (às vezes emprestam panos). Nada de fotografias com flash nem durante a missa; nos templos, nada de fotografias no santuário. Fora da praia, os goeses andam mais vestidos do que nós."
+      },
+      {
+        "title": "Água e comida",
+        "text": "Só água de garrafa fechada, também para lavar os dentes; cuidado com o gelo, as saladas cruas e a fruta já cortada. Comida bem cozinhada e quente é segura, incluindo a de rua com muita gente. A água da torneira não se bebe."
+      },
+      {
+        "title": "Picante",
+        "text": "\"Less spicy\" ou, em concani, \"kammi tikh\" ajuda, mas vem picante na mesma. O que acalma é o iogurte, o arroz e o sol kadi; a água não."
+      },
+      {
+        "title": "Táxis: não há Uber",
+        "text": "Uber e Ola não funcionam em Goa. Usem a Goa Taxi App ou a GoaMiles (a GoaMiles pede carteira digital carregada), ou um táxi preto e amarelo com o preço combinado antes. Pangim–Velha Goa: cerca de ₹700–800. Há ainda os \"pilotos\", mototáxis baratos e rápidos (paga-se ao condutor)."
+      },
+      {
+        "title": "Dinheiro",
+        "text": "O pagamento por telemóvel (UPI, os códigos QR em toda a parte) só funciona com conta num banco indiano; para turistas, não contem com ele. Cartões nos hotéis e restaurantes melhores; nos mercados, barracas e táxis, dinheiro. A nota maior é a de ₹500: guardem notas pequenas. Levantem em multibancos de bancos (SBI, HDFC, ICICI, Axis)."
+      },
+      {
+        "title": "Regatear",
+        "text": "Nos mercados e nas bancas é esperado: comecem em metade do preço, com um sorriso, e estejam prontos para ir embora. Em lojas com preço marcado, farmácias e restaurantes, não se regateia."
+      },
+      {
+        "title": "Gorjetas e taxa de serviço",
+        "text": "A \"service charge\" na conta é voluntária por lei: podem pedir para a tirarem. Se não houver, 5–10% é simpático. Arredondar o táxi também."
+      },
+      {
+        "title": "Álcool e multas",
+        "text": "Goa é liberal com o álcool, mas beber na rua ou na areia, partir garrafas, cozinhar ao ar livre e deixar lixo dá multa a partir de ₹5000. Nas barracas de praia licenciadas pode-se beber. Cuidado com bebidas deixadas sozinhas nos bares."
+      },
+      {
+        "title": "Olhares e selfies",
+        "text": "Vão olhar para vocês e pedir-vos fotografias, sobretudo turistas indianos de outros estados. É curiosidade e simpatia; podem dizer que não com um sorriso. Peçam também antes de fotografar pessoas."
+      },
+      {
+        "title": "Afeto em público",
+        "text": "Mãos dadas, à vontade; beijos e abraços longos em público, nem por isso, sobretudo fora das zonas de praia."
+      },
+      {
+        "title": "Sesta e susegad",
+        "text": "Muitas lojas tradicionais fecham mais ou menos entre as 13h e as 16h. É o \"susegad\", do português \"sossegado\": a arte goesa de não ter pressa. Os horários são aproximados; tudo o resto também."
+      },
+      {
+        "title": "1961 e o 19 de dezembro",
+        "text": "Para a maioria dos goeses, a entrada do exército indiano em dezembro de 1961 foi uma libertação; o 19 de dezembro é feriado (Dia da Libertação de Goa). Evitem o \"quando isto era nosso\". Muitos goeses mais velhos falam português e gostam de o praticar; os mais novos, quase nunca. Deixem que sejam eles a puxar o assunto do passaporte português."
+      },
+      {
+        "title": "Palavras em concani",
+        "text": "\"Dev borem korum\" = obrigado (literalmente \"Deus vos faça bem\"). \"Dev borem dis diun\" ou \"Namaskar\" = bom dia, olá. \"Hoi\" = sim, \"Na\" = não. \"Kitlem?\" = quanto custa? \"Udok\" = água. A ortografia varia: digam como soar."
+      },
+      {
+        "title": "Clima e mosquitos",
+        "text": "No início de dezembro: 31–33 °C de dia, 21–23 °C à noite, quase sem chuva, mar a 28 °C. Protetor solar, chapéu, muita água. Repelente com DEET ao fim da tarde (há dengue e malária, embora pouca nesta época)."
+      },
+      {
+        "title": "Festas destes dias",
+        "text": "Festa de São Francisco Xavier: quinta-feira, 3 de dezembro, feriado em Goa, com Velha Goa cheia e trânsito desviado. Missa em português na terça, 1 de dezembro, às 11h, em Velha Goa. Natal: estrelas de papel e presépios em todas as casas católicas a partir de dezembro. Serendipity Arts Festival em Pangim de 13 a 20 de dezembro; Dia da Libertação a 19 de dezembro."
+      },
+      {
+        "title": "Saúde e emergências",
+        "text": "Emergências: 112. Polícia 100, ambulância 108. O cartão europeu de saúde não vale na Índia: tenham seguro de viagem. Há farmácias em todo o lado e muitos medicamentos vendem-se sem receita."
+      }
+    ]
   }
 }
