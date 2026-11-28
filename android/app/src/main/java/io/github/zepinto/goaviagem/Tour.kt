@@ -17,7 +17,7 @@ data class Waypoint(
     val radius: Double,
     val approx: Boolean,
     val text: String,
-    /** 1-based position in the tour, 0 for the intro, -1 for the food talk. */
+    /** 1-based position on the suggested route, 0 for the intro, negative for the talks, > EXTRA_BASE off the route. */
     val number: Int,
     /** Asset path of the photo (fotos/<id>.jpg), if any. */
     val photo: String? = null,
@@ -29,7 +29,7 @@ data class Waypoint(
 ) {
     /** Audio-only items (intro, food talk, culture talk): no position, played by hand. */
     val isIntro get() = number <= 0
-    /** "Beyond heritage" places: geofenced like the stops, lettered A, B, C... (number 101, 102...). */
+    /** Places off the suggested route: geofenced like the stops, lettered A, B, C... (number 101, 102...). */
     val isExtra get() = number > EXTRA_BASE
     val badge get() = when {
         number == 0 -> "i"
@@ -131,6 +131,7 @@ fun loadTour(ctx: Context): Tour {
             p.getString("id"), p.getString("name"), p.optString("area"),
             p.getDouble("lat"), p.getDouble("lon"), p.getDouble("radius"),
             p.optBoolean("approx"), p.getString("text"), i + 1, p.str("photo"), p.str("credit"),
+            p.str("kind"), p.str("hours"), p.str("tips"),
         )
     }
     return Tour(json.optString("title"), intro, points, foodAudio, dishes, places, extras, cultureAudio, tips)

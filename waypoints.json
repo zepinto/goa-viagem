@@ -7,6 +7,21 @@
   },
   "points": [
     {
+      "id": "e09-mangueshi",
+      "name": "Templos de Mangueshi e Shantadurga",
+      "area": "Ponda",
+      "lat": 15.44489,
+      "lon": 73.96645,
+      "radius": 80,
+      "kind": "Templos hindus",
+      "hours": "Mangueshi: mais ou menos das 6h às 21h30. Shantadurga (Kavlem, cerca de 6 km a sul): mais ou menos das 6h às 20h30, com pausa ao almoço. Entrada livre.",
+      "tips": "Ombros e joelhos tapados (emprestam panos), sapatos fora, sem fotografias no interior. Os não hindus costumam poder entrar no pátio e na sala, mas não no santuário; perguntem à entrada. A 40 minutos de táxi de Pangim; juntem-no à quinta de especiarias.",
+      "text": "Bem-vindos ao templo de Shri Mangueshi, um dos mais importantes de Goa, dedicado a Shiva. A história dele é, no fundo, uma fuga aos portugueses. Por volta de 1560, quando os templos estavam a ser destruídos nas terras da coroa, o lingam, o símbolo de Shiva, foi trazido às escondidas de Cortalim para aqui, Priol, que nessa altura ficava fora do nosso alcance. O templo atual é do século dezoito, renovado várias vezes. Reparem na torre branca de sete andares: é uma torre de lâmpadas, que se acende nas festas. Às segundas-feiras, antes da cerimónia da noite, o deus sai à rua num palanquim. Uma curiosidade: a família da cantora Lata Mangeshkar, a voz de centenas de filmes de Bollywood, tirou o apelido desta aldeia. Uns quilómetros a sul fica o templo de Shantadurga, a deusa que fez as pazes entre Shiva e Vishnu, também trazida para cá a fugir. Descalcem-se, tapem ombros e joelhos, e guardem a máquina lá dentro.",
+      "photo": "fotos/e09-mangueshi.jpg",
+      "credit": "Pranaysahu26, CC BY-SA 4.0, Wikimedia Commons",
+      "music": "fontainhas"
+    },
+    {
       "id": "01-bom-jesus",
       "name": "Basílica do Bom Jesus",
       "area": "Velha Goa",
@@ -76,30 +91,6 @@
       "approx": true,
       "text": "Este é o Arco dos Vice-Reis, a entrada VIP da cidade. Foi mandado construir em 1599 pelo vice-rei Francisco da Gama, que por acaso era bisneto de Vasco da Gama. E quem é que está na estátua do lado do rio? O bisavô, claro. Nada como ter um cargo público para homenagear a família. Do outro lado está Santa Catarina. O protocolo era simples: o novo vice-rei desembarcava no cais, recebia as chaves da cidade, passava por baixo do arco e seguia em cortejo pela Rua Direita, que, como todas as ruas direitas portuguesas, provavelmente não era assim tão direita. Agora imaginem isto cheio de gente: no século dezasseis dizia-se que Goa era maior do que Lisboa, e chamavam-lhe a Roma do Oriente. O arco original ruiu e foi reconstruído em 1954. O cais ao lado continua a funcionar: é de lá que sai o ferry para a ilha de Divar. Sem cortejo e sem chaves da cidade, mas com vista.",
       "photo": "fotos/06-arco-vice-reis.jpg",
-      "credit": "Sailko, CC BY 3.0, Wikimedia Commons"
-    },
-    {
-      "id": "07-santo-agostinho",
-      "name": "Ruínas de Santo Agostinho",
-      "area": "Velha Goa",
-      "lat": 15.500417,
-      "lon": 73.906611,
-      "radius": 50,
-      "approx": false,
-      "text": "Estão no Monte Santo, diante do que resta da igreja de Santo Agostinho. Aquela torre tem quarenta e seis metros e era uma de quatro. Sim, quatro. Os agostinhos construíram isto entre 1597 e 1602 e não eram de meias medidas. O problema veio em 1835, quando Portugal extinguiu as ordens religiosas. Os frades foram-se embora, ninguém ficou a tomar conta, e o resto é uma lição sobre manutenção de edifícios: a abóbada caiu em 1842 e a fachada foi desabando aos bocados até 1938. O sino safou-se. Acabou na igreja da Imaculada Conceição, em Pangim, onde ainda hoje toca. Vão vê-lo mais logo, digam-lhe olá. E há um mistério resolvido: em 2005 encontraram aqui ossos que análises de ADN ligaram à rainha Ketevan da Geórgia, martirizada na Pérsia em 1624, e cujas relíquias os frades tinham trazido para Goa. Andaram décadas à procura dela. Estava, como as chaves de casa, no último sítio onde se procurou.",
-      "photo": "fotos/07-santo-agostinho.jpg",
-      "credit": "Amit Roy, CC BY-SA 4.0, Wikimedia Commons"
-    },
-    {
-      "id": "08-rosario",
-      "name": "Igreja de Nossa Senhora do Rosário",
-      "area": "Velha Goa",
-      "lat": 15.5024,
-      "lon": 73.9042,
-      "radius": 45,
-      "approx": true,
-      "text": "A igreja de Nossa Senhora do Rosário é a avó de todas as igrejas de Velha Goa: construída na década de 1540, é a mais antiga ainda de pé. Conta-se que foi deste alto que Afonso de Albuquerque acompanhou a batalha de 1510, e que prometeu fazer aqui uma igreja se ganhasse. Ganhou, mas morreu entretanto, e quem pagou a promessa foram os que vieram depois. Clássico. Reparem que parece mais um castelo do que uma igreja: torres redondas, poucas janelas, um misto de gótico e manuelino. Na dúvida, construía-se à prova de ataque. Lá dentro, ao lado do altar, está o túmulo de Catarina a Piró, que a tradição diz ter sido a primeira portuguesa a chegar a Goa. A pedra tem motivos bem indianos: uma das primeiras colaborações luso-indianas, muito antes da bebinca e do vindalho. E agora virem-se: lá em baixo corre o Mandovi, e em frente está a ilha de Divar. Foi por esta vista que subiram.",
-      "photo": "fotos/08-rosario.jpg",
       "credit": "Sailko, CC BY 3.0, Wikimedia Commons"
     },
     {
@@ -433,6 +424,30 @@
   },
   "extras": [
     {
+      "id": "07-santo-agostinho",
+      "name": "Ruínas de Santo Agostinho",
+      "area": "Velha Goa",
+      "lat": 15.500417,
+      "lon": 73.906611,
+      "radius": 50,
+      "approx": false,
+      "text": "Estão no Monte Santo, diante do que resta da igreja de Santo Agostinho. Aquela torre tem quarenta e seis metros e era uma de quatro. Sim, quatro. Os agostinhos construíram isto entre 1597 e 1602 e não eram de meias medidas. O problema veio em 1835, quando Portugal extinguiu as ordens religiosas. Os frades foram-se embora, ninguém ficou a tomar conta, e o resto é uma lição sobre manutenção de edifícios: a abóbada caiu em 1842 e a fachada foi desabando aos bocados até 1938. O sino safou-se. Acabou na igreja da Imaculada Conceição, em Pangim, onde ainda hoje toca. Vão vê-lo mais logo, digam-lhe olá. E há um mistério resolvido: em 2005 encontraram aqui ossos que análises de ADN ligaram à rainha Ketevan da Geórgia, martirizada na Pérsia em 1624, e cujas relíquias os frades tinham trazido para Goa. Andaram décadas à procura dela. Estava, como as chaves de casa, no último sítio onde se procurou.",
+      "photo": "fotos/07-santo-agostinho.jpg",
+      "credit": "Amit Roy, CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "08-rosario",
+      "name": "Igreja de Nossa Senhora do Rosário",
+      "area": "Velha Goa",
+      "lat": 15.5024,
+      "lon": 73.9042,
+      "radius": 45,
+      "approx": true,
+      "text": "A igreja de Nossa Senhora do Rosário é a avó de todas as igrejas de Velha Goa: construída na década de 1540, é a mais antiga ainda de pé. Conta-se que foi deste alto que Afonso de Albuquerque acompanhou a batalha de 1510, e que prometeu fazer aqui uma igreja se ganhasse. Ganhou, mas morreu entretanto, e quem pagou a promessa foram os que vieram depois. Clássico. Reparem que parece mais um castelo do que uma igreja: torres redondas, poucas janelas, um misto de gótico e manuelino. Na dúvida, construía-se à prova de ataque. Lá dentro, ao lado do altar, está o túmulo de Catarina a Piró, que a tradição diz ter sido a primeira portuguesa a chegar a Goa. A pedra tem motivos bem indianos: uma das primeiras colaborações luso-indianas, muito antes da bebinca e do vindalho. E agora virem-se: lá em baixo corre o Mandovi, e em frente está a ilha de Divar. Foi por esta vista que subiram.",
+      "photo": "fotos/08-rosario.jpg",
+      "credit": "Sailko, CC BY 3.0, Wikimedia Commons"
+    },
+    {
       "id": "e01-mercado-pangim",
       "name": "Mercado Municipal de Pangim",
       "area": "Pangim",
@@ -544,20 +559,6 @@
       "text": "Chegaram a Chorão. Mesmo ao lado do cais fica a entrada do Santuário de Aves Doutor Salim Ali: cento e setenta e oito hectares de mangal, protegidos desde 1988 e baptizados com o nome do ornitólogo mais famoso da Índia, a quem chamavam o homem dos pássaros. Há um passadiço e uma torre de observação, e o Departamento Florestal faz passeios de barco pelos canais do mangal, conforme a maré. Procurem as garças, os guarda-rios e, na lama, os saltões-do-lodo: uns peixes que andam fora de água e parecem não ter percebido bem a evolução. Na maré baixa também se veem caranguejos com uma pinça enorme, que acenam uns aos outros. Venham cedo, que os pássaros acordam antes dos turistas, e tragam repelente: os mosquitos também gostam muito de mangal.",
       "photo": "fotos/e08-salim-ali.jpg",
       "credit": "Gannu03, CC BY-SA 4.0, Wikimedia Commons"
-    },
-    {
-      "id": "e09-mangueshi",
-      "name": "Templos de Mangueshi e Shantadurga",
-      "area": "Ponda",
-      "lat": 15.44489,
-      "lon": 73.96645,
-      "radius": 80,
-      "kind": "Templos hindus",
-      "hours": "Mangueshi: mais ou menos das 6h às 21h30. Shantadurga (Kavlem, cerca de 6 km a sul): mais ou menos das 6h às 20h30, com pausa ao almoço. Entrada livre.",
-      "tips": "Ombros e joelhos tapados (emprestam panos), sapatos fora, sem fotografias no interior. Os não hindus costumam poder entrar no pátio e na sala, mas não no santuário; perguntem à entrada. A 40 minutos de táxi de Pangim; juntem-no à quinta de especiarias.",
-      "text": "Bem-vindos ao templo de Shri Mangueshi, um dos mais importantes de Goa, dedicado a Shiva. A história dele é, no fundo, uma fuga aos portugueses. Por volta de 1560, quando os templos estavam a ser destruídos nas terras da coroa, o lingam, o símbolo de Shiva, foi trazido às escondidas de Cortalim para aqui, Priol, que nessa altura ficava fora do nosso alcance. O templo atual é do século dezoito, renovado várias vezes. Reparem na torre branca de sete andares: é uma torre de lâmpadas, que se acende nas festas. Às segundas-feiras, antes da cerimónia da noite, o deus sai à rua num palanquim. Uma curiosidade: a família da cantora Lata Mangeshkar, a voz de centenas de filmes de Bollywood, tirou o apelido desta aldeia. Uns quilómetros a sul fica o templo de Shantadurga, a deusa que fez as pazes entre Shiva e Vishnu, também trazida para cá a fugir. Descalcem-se, tapem ombros e joelhos, e guardem a máquina lá dentro.",
-      "photo": "fotos/e09-mangueshi.jpg",
-      "credit": "Pranaysahu26, CC BY-SA 4.0, Wikimedia Commons"
     },
     {
       "id": "e10-especiarias",

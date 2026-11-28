@@ -195,12 +195,12 @@ fun Main(tour: Tour, ui: UiState) {
                 tour.intro?.let { add(it) }
                 var area: String? = null
                 for (w in tour.points) {
-                    if (w.area != area) { area = w.area; add(w.area) }
+                    if (w.area != area) { area = w.area; add("Roteiro do dia · ${w.area}") }
                     add(w)
                 }
                 var xarea: String? = null
                 for (w in tour.extras) {
-                    if (w.area != xarea) { xarea = w.area; add("Para além do património · ${w.area}") }
+                    if (w.area != xarea) { xarea = w.area; add("Fora do roteiro · ${w.area}") }
                     add(w)
                 }
                 if (tour.cultureAudio != null || tour.tips.isNotEmpty()) {
@@ -328,7 +328,7 @@ fun DetailDialog(item: Any, ui: UiState, tour: Tour, onPlay: (Waypoint) -> Unit,
                             Text(item.text, color = GoaColors.Ink, fontSize = 16.sp, lineHeight = 23.sp)
                             Field("Horário e preços", item.hours ?: "")
                             Field("Dicas", item.tips ?: "")
-                            if (item.isExtra) {
+                            if (!item.isIntro) {
                                 Spacer(Modifier.height(16.dp))
                                 Box(
                                     Modifier.clip(RoundedCornerShape(999.dp)).background(GoaColors.Ochre).clickable {

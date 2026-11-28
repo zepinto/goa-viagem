@@ -193,8 +193,8 @@
       li.appendChild(lead); li.appendChild(info); li.appendChild(btn);
       ul.appendChild(li);
     }
-    points.forEach(function (w, i) { ptRow(w, i + 1, w.area); });
-    extras.forEach(function (w, i) { ptRow(w, letter(i), 'Para além do património · ' + w.area); });
+    points.forEach(function (w, i) { ptRow(w, i + 1, 'Roteiro do dia · ' + w.area); });
+    extras.forEach(function (w, i) { ptRow(w, letter(i), 'Fora do roteiro · ' + w.area); });
     renderCulture(ul);
     renderFood(ul);
   }
@@ -285,7 +285,7 @@
       [['Horário e preços', w.hours], ['Dicas', w.tips]].forEach(function (kv) {
         if (!kv[1]) return; c.appendChild(el('div', 'label', kv[0])); c.appendChild(el('div', 'text', kv[1]));
       });
-      if (extras.indexOf(w) >= 0) {
+      if (w.lat != null) {
         var a = el('a', 'pill', 'Abrir no Google Maps');
         a.href = 'https://www.google.com/maps/search/?api=1&query=' + w.lat + ',' + w.lon;
         a.target = '_blank'; a.rel = 'noopener';
@@ -457,7 +457,9 @@
       return [Math.floor((lon + 180) / 360 * n), Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)];
     }
     var areas = {};
-    points.forEach(function (w) {
+    // the stops, plus the off-route places next to them (Santo Agostinho, Rosário)
+    var near = extras.filter(function (x) { return points.some(function (p) { return p.area === x.area && distance(p.lat, p.lon, x.lat, x.lon) < 1000; }); });
+    points.concat(near).forEach(function (w) {
       var a = areas[w.area] || (areas[w.area] = { s: 90, n: -90, w: 180, e: -180 });
       a.s = Math.min(a.s, w.lat); a.n = Math.max(a.n, w.lat); a.w = Math.min(a.w, w.lon); a.e = Math.max(a.e, w.lon);
     });

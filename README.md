@@ -6,7 +6,7 @@ Página web que toca uma história em português quando chegam a cada ponto.
 
 - `index.html`: a aplicação (mapa, lista, GPS, áudio)
 - `sw.js`: cache para funcionar offline
-- `waypoints.json`: os 12 pontos, com coordenadas, raio e texto
+- `waypoints.json`: os 11 pontos do roteiro sugerido (pela ordem), os sítios fora do roteiro, coordenadas, raio e texto
 - `generate_audio.py`: gera a narração `voz/<id>.mp3` com a ElevenLabs
 - `make_music.py`: gera a música de fundo `musica/*.mp3` (ElevenLabs Music, instrumental goesa)
 - `mix_audio.py`: junta voz e música em `audio/<id>.mp3`, que é o que a página e a app tocam
@@ -68,6 +68,14 @@ A secção `food` de `waypoints.json` tem:
   horário, morada e coordenadas (alfinetes 🍴 no mapa). Verificados como abertos em novembro de
   2026; os horários mudam, por isso telefonem antes de ir a Velha Goa. Por volta de 3 de
   dezembro (festa de São Francisco Xavier), Velha Goa enche e os restaurantes também.
+
+## Roteiro sugerido
+
+Os números seguem um roteiro de um dia: 1 Mangueshi; 2–7 Velha Goa (Bom Jesus, Sé, São
+Francisco, Santa Catarina, São Caetano, Arco dos Vice-Reis); 8–11 Pangim (Imaculada Conceição, São Tomé,
+Rua 31 de Janeiro, São Sebastião). O resto tem letras e fica em "Fora do roteiro": as ruínas de Santo
+Agostinho e o Rosário (Monte Santo) e os sítios da secção seguinte; também tocam sozinhos se lá
+passarem. A ordem é a de `points` em `waypoints.json`.
 
 ## Para além do património e choque cultural
 
