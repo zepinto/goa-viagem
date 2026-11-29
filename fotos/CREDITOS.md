@@ -15,6 +15,11 @@ Fotos da Wikimedia Commons, reduzidas para 1280 px. Licenças Creative Commons i
 - `11-rua-31-janeiro.jpg` (Fontainhas, Rua 31 de Janeiro): [176,_31st_January_Road_-_20th_century_(4275519547).jpg](https://commons.wikimedia.org/wiki/File:176%2C_31st_January_Road_-_20th_century_(4275519547).jpg), urbzoo, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - `12-sao-sebastiao.jpg` (Capela de São Sebastião): [St._Sebastian's_Chapel,_Panaji.jpg](https://commons.wikimedia.org/wiki/File:St._Sebastian's_Chapel%2C_Panaji.jpg), iMahesh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
+## Margão
+
+- `m01-espirito-santo.jpg` (Igreja do Espírito Santo e Largo da Igreja): [Holy_Spirit_Church,_Margao.jpg](https://commons.wikimedia.org/wiki/File:Holy_Spirit_Church%2C_Margao.jpg), iMahesh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `m03-jardim-camara.jpg` (Jardim Municipal e Câmara de Margão): [Margao_Municipal_Council.jpg](https://commons.wikimedia.org/wiki/File:Margao_Municipal_Council.jpg), iMahesh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
 ## Para além do património
 
 - `e01-mercado-pangim.jpg` (Mercado Municipal de Pangim): [IN-Goa-Panaji-markt-bild-01.jpg](https://commons.wikimedia.org/wiki/File:IN-Goa-Panaji-markt-bild-01.jpg), Balou46, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

@@ -7,6 +7,54 @@
   },
   "points": [
     {
+      "id": "m01-espirito-santo",
+      "name": "Igreja do Espírito Santo e Largo da Igreja",
+      "area": "Margão",
+      "lat": 15.281662,
+      "lon": 73.959212,
+      "radius": 70,
+      "approx": false,
+      "music": "velha-goa",
+      "kind": "Igreja e largo",
+      "hours": "A igreja costuma abrir de manhã (cerca das 9h às 12h) e ao fim da tarde (16h às 19h); horário não confirmado. Entrada livre.",
+      "tips": "Ombros e joelhos tapados. A Casa dos Sete Telhados fica a 300 metros para nascente; o jardim municipal e a Câmara a cerca de 900 metros para sul.",
+      "text": "Estão no Largo da Igreja de Margão, a capital de Salcete e de todo o sul de Goa. Salcete quer dizer sessenta e seis: as sessenta e seis aldeias que couberam aos jesuítas para converter, e eles converteram-nas com um zelo que não deixou muito templo de pé. Esta igreja do Espírito Santo foi levantada pela primeira vez em 1564, diz-se que no sítio de um templo de Damodar, cuja imagem foi levada para fora do território português. Ardeu mais de uma vez nas primeiras décadas, e a que estão a ver, branca, barroca, de duas torres, é do século dezassete, consagrada em 1675. Lá dentro há um pormenor de engenharia: nos equinócios, o sol entra pelo óculo da fachada e vai bater na imagem do Espírito Santo. O largo tem também uma memória dura. A 21 de setembro de 1890, numas eleições municipais muito disputadas, a tropa disparou sobre a multidão e matou cerca de vinte pessoas. Ficou um mandó a lembrar o dia, e diz-se que uma casa aqui ao lado ainda guarda as marcas das balas. E sim, Margão é o nome das especiarias lá de casa: a marca é portuguesa, mas o nome é o desta cidade.",
+      "photo": "fotos/m01-espirito-santo.jpg",
+      "credit": "iMahesh, CC BY-SA 4.0 (Wikimedia Commons)"
+    },
+    {
+      "id": "m02-sete-telhados",
+      "name": "Casa dos Sete Telhados (Sat Burnzam Ghor)",
+      "area": "Margão",
+      "lat": 15.281815,
+      "lon": 73.962069,
+      "radius": 45,
+      "approx": true,
+      "music": "fontainhas",
+      "kind": "Casa senhorial",
+      "hours": "Casa particular: não se visita, vê-se da rua.",
+      "tips": "Fica a 300 metros da igreja, para nascente. Não entrem no terreno; a fachada vê-se bem da estrada.",
+      "text": "Esta é a Sat Burnzam Ghor, que em concani quer dizer casa dos sete telhados. É a casa senhorial mais importante do século dezoito que resta em Goa. Mandou-a fazer, por volta de 1790, Inácio Sebastião da Silva, alto funcionário da secretaria do governo, numa altura em que as grandes famílias católicas de Salcete já tinham terras, estudos e vontade de mostrar ambas as coisas. Dos sete telhados de tesoura, altos e bicudos, sobram três, os da fachada: os outros foram-se com o tempo, que em Goa trabalha depressa, sobretudo na monção. Reparem nas janelas: em vez de vidro têm carepas, plaquinhas de concha de ostra que deixam passar a luz e seguram o calor. Lá dentro, no patamar da escadaria dupla, há uma capela dedicada a Sant'Ana, com licença do Papa para ali se celebrarem os sacramentos. Ou seja, missa sem sair de casa, dois séculos antes da transmissão em direto. A casa continua a ser particular e não se visita, por isso admirem da rua, com a discrição possível a um grupo de portugueses de telemóvel no ar.",
+      "photo": null,
+      "credit": null
+    },
+    {
+      "id": "m03-jardim-camara",
+      "name": "Jardim Municipal e Câmara de Margão",
+      "area": "Margão",
+      "lat": 15.27285,
+      "lon": 73.95812,
+      "radius": 70,
+      "approx": false,
+      "music": "fontainhas",
+      "kind": "Praça, jardim e café",
+      "hours": "Jardim: livre. Longuinhos (em frente à Câmara): cerca das 8h30 às 22h45; confirmem em +91 832 273 9908.",
+      "tips": "Boa paragem para um café e uns rissóis no Longuinhos. O mercado novo fica a 200 metros para nascente.",
+      "text": "Estão na Praça Jorge Barreto, o centro de Margão. A vila nasceu lá em cima, à volta da igreja, mas em 1887 chegou o comboio, e o comércio desceu para aqui atrás dele, como desce sempre. O edifício vermelho ao fundo do jardim é a Câmara: a primeira pedra é de 1902 e a inauguração de 1905, e lá dentro funciona a biblioteca municipal. Até 1968 chamava-se Câmara Municipal de Salcete e mandava no concelho inteiro. A duzentos metros fica o mercado, que uma placa diz ter sido inaugurado em 1889 com o nome de Mercado de Afonso de Albuquerque; hoje vende-se lá peixe seco, especiarias e chouriço goês, sem pedir licença ao conquistador. Margão é também a capital do tiatr, o teatro popular em concani, com cantigas e sátira política a meio da peça. E mesmo em frente à Câmara está o Longuinhos, aberto em 1950 por Longuinho Coutinho, antigo artilheiro de navio, com o nome de Casa Portuguesa. Continua na família e continua a servir rissóis, croquetes, empadas e bebinca. Se precisarem de um argumento histórico para parar a meio da manhã, é este.",
+      "photo": "fotos/m03-jardim-camara.jpg",
+      "credit": "iMahesh, CC BY-SA 4.0 (Wikimedia Commons)"
+    },
+    {
       "id": "e09-mangueshi",
       "name": "Templos de Mangueshi e Shantadurga",
       "area": "Ponda",
@@ -251,6 +299,19 @@
       }
     ],
     "places": [
+      {
+        "id": "c00-longuinhos",
+        "name": "Longuinhos",
+        "area": "Margão",
+        "lat": 15.271942,
+        "lon": 73.957727,
+        "kind": "Café, pastelaria e restaurante goês",
+        "price": "₹₹",
+        "order": "Rissóis, croquetes, empadas, porco assado, bebinca.",
+        "hours": "Cerca das 8h30–22h45 (não confirmado). Telefone: +91 832 273 9908.",
+        "why": "Aberto em 1950 como Casa Portuguesa, em frente à Câmara de Margão; continua na mesma família.",
+        "address": "Em frente à Câmara Municipal, Praça Jorge Barreto, Margão"
+      },
       {
         "id": "c01-adlem-goi",
         "name": "Adlem Goi",
